@@ -1,0 +1,76 @@
+name: WEC secure runtime qualification (synthetic only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wec-273-security-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    # Operator-provisioned disposable VM: NOT a GitHub-hosted runner.
+    # Register only with ephemeral runner lifecycle and independent egress controls.
+    runs-on: [self-hosted, linux, x64, wec-secure-ephemeral]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - name: Enforce guest identity and private data boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          test ! -S /var/run/docker.sock
+          test ! -S /run/docker.sock
+          test ! -S /run/containerd/containerd.sock
+          test -z "${AWS_ACCESS_KEY_ID:-}${AWS_WEB_IDENTITY_TOKEN_FILE:-}${AZURE_CLIENT_ID:-}${GOOGLE_APPLICATION_CREDENTIALS:-}"
+          # The infrastructure operator independently attests the VPC/hypervisor
+          # policy. Do not treat this self-report as packet-level proof.
+          test -r /run/wec273/hypervisor-egress-attestation.json
+          test "$(stat -c %u /run/wec273/hypervisor-egress-attestation.json)" -eq 0
+          jq -e '.independentNetworkPolicyVerified == true and .metadataDenied == true and .privateNetworksDenied == true and .vmEphemeral == true' /run/wec273/hypervisor-egress-attestation.json >/dev/null
+      - name: Verify frozen WEC distribution identity and install
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="$(jq -r .wec.distribution config/experiments/wec-baseline-v1.json)"
+          expected="$(jq -r .wec.distributionSha256 config/experiments/wec-baseline-v1.json)"
+          curl --fail --location --retry 2 "$url" -o "$RUNNER_TEMP/wec.tgz"
+          echo "$expected  $RUNNER_TEMP/wec.tgz" | sha256sum -c -
+          npm install --global "$RUNNER_TEMP/wec.tgz"
+      - name: Verify Chromium native sandbox and both WEC launch paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export WEC_REPORT="$RUNNER_TEMP/wec-sandbox-273.json"
+          bash scripts/security/wec-synthetic-smoke.sh
+          jq -e '.verified == true and .sandbox.namespace == true and .sandbox.seccompBpf == true and .sandbox.rendererNoNewPrivs == true and .sandbox.distinctUserNamespace == true' "$WEC_REPORT"
+          echo 'Synthetic qualification passed. No live WEC study execution was authorized.'
+      - name: Switch guest to production deny-by-default network rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This file must be installed root-owned in the immutable VM image.
+          # Never sudo an executable from the checked-out repository.
+          test "$(stat -c %u /usr/local/sbin/wec-vm-egress)" -eq 0
+          test -r /run/wec273/resolver-ipv4
+          test "$(stat -c %u /run/wec273/resolver-ipv4)" -eq 0
+          sudo -n /usr/local/sbin/wec-vm-egress "$(cat /run/wec273/resolver-ipv4)"
+          sudo -n /usr/sbin/nft list table inet wec273 > "$RUNNER_TEMP/wec273-nft-ruleset.txt"
+          grep -q 'policy drop' "$RUNNER_TEMP/wec273-nft-ruleset.txt"
+          grep -q '169.254.0.0/16' "$RUNNER_TEMP/wec273-nft-ruleset.txt"
+          grep -q 'meta nfproto ipv6 drop' "$RUNNER_TEMP/wec273-nft-ruleset.txt"
+          grep -q 'oifname "lo" drop' "$RUNNER_TEMP/wec273-nft-ruleset.txt"
+          echo 'Guest firewall configured; no study URLs were visited.'
+      - name: Dispose temporary probe report
+        if: always()
+        shell: bash
+        run: |
+          rm -f "$RUNNER_TEMP/wec-sandbox-273.json" "$RUNNER_TEMP/wec.tgz" "$RUNNER_TEMP/wec273-nft-ruleset.txt"
