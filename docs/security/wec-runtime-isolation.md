@@ -59,3 +59,17 @@ or authorize a later `phase=execute`. For live targets, use a *different*
 credential-free worker VM that does not host the GitHub Actions runner.
 The standard GitHub Actions runner carries workflow credentials and must
 never serve as a credential-free live-web browser environment.
+
+
+## Ancillary security dependency patch discovered in PR CI
+
+The PR CI on 2026-12-01 exposed four advisories on pinned
+`symfony/http-client` v8.1.11 (including redirect credential handling,
+`NoPrivateNetworkHttpClient` option inheritance and proxy-origin concerns).
+The lockfile was updated **only** to patched v8.1.12, without changing
+`composer.json` or the WEC 3.3.0 distribution. This is a security patch
+to the *Privacy Evidence* runtime; any future reproduction using the updated
+commit has a different Composer lock hash than prior #191 runs and must
+record that deviation explicitly. It does not retroactively affect archived
+results, is not evidence that historical WEC Chromium was sandboxed, and
+cannot be treated as a strict environment-equivalent replay.
