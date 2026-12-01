@@ -49,15 +49,18 @@ export async function verifyInstalledWec() {
   const fixture=await browser.newPage();
   await fixture.goto('data:text/html,<title>synthetic probe</title>');
   const ps=descendants(pid);
-  const renderer=ps.find(p=>p.cmd.includes('--type=renderer'));
-  assert.ok(renderer,'renderer subprocess not found');
-  const browserInfo=info(pid),rendererInfo=info(renderer.pid);
-  const report=evaluateSandbox({browserArguments:ps.map(p=>p.cmd).join(' '),
-   sandboxPage,rendererStatus:rendererInfo.status,
-   distinctRendererUserNamespace:rendererInfo.userns!==browserInfo.userns});
-  assert.ok(report.ok,report.problems.join(', '));
+  const renderers=ps.filter(p=>p.cmd.includes('--type=renderer'));
+  assert.ok(renderers.length>0,'renderer subprocesses not found');
+  const browserInfo=info(pid);
+  for (const renderer of renderers) {
+   const rendererInfo=info(renderer.pid);
+   const report=evaluateSandbox({browserArguments:ps.map(p=>p.cmd).join(' '),
+    sandboxPage,rendererStatus:rendererInfo.status,
+    distinctRendererUserNamespace:rendererInfo.userns!==browserInfo.userns});
+   assert.ok(report.ok,`renderer sandbox rejection: ${report.problems.join(', ')}`);
+  }
   return {verified:true,chromiumVersion:browser.version(),nodeVersion:process.version,
-   sandbox:{namespace:true,seccompBpf:true,rendererNoNewPrivs:true,distinctUserNamespace:true}};
+   sandbox:{namespace:true,seccompBpf:true,rendererNoNewPrivs:true,distinctUserNamespace:true,rendererCount:renderers.length}};
  } finally {await browser.close();}
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
