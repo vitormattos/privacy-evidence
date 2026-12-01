@@ -172,3 +172,20 @@ jobs:
         run: bash tests/Scripts/wec-baseline-seal-test.sh
       - name: Verify frozen sample normalization without network
         run: bash tests/Scripts/wec-baseline-normalize-test.sh
+
+
+  wec-security-synthetic:
+    name: WEC Chromium security gates (synthetic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Reject unsafe launch options and require sandbox proof
+        run: bash tests/Scripts/wec-security-guard-test.sh
+      - name: Check security scripts
+        run: |
+          bash -n scripts/security/wec-chromium-guard.sh
+          bash -n scripts/security/wec-vm-egress.sh
+          node --check scripts/security/wec-verify-sandbox.mjs
