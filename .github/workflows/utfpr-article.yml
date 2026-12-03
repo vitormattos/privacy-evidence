@@ -38,6 +38,12 @@ jobs:
             latexmk texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended \
             texlive-lang-portuguese lmodern poppler-utils
+      - name: Assert PDF is generated only by CI
+        run: |
+          if git ls-files --error-unmatch paper/utfpr/article.pdf >/dev/null 2>&1; then
+            echo "::error::The compiled article.pdf must not be tracked by Git"
+            exit 1
+          fi
       - name: Verify frozen aggregates
         run: python3 scripts/research/verify-utfpr-paper.py
       - name: Build article
@@ -54,4 +60,4 @@ jobs:
           name: privacy-evidence-utfpr-article
           path: paper/utfpr/build/article.pdf
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90

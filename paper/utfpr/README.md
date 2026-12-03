@@ -17,13 +17,13 @@ Da raiz do projeto:
 
     make -C paper/utfpr pdf
 
-Resultado: paper/utfpr/build/article.pdf. Uma cópia da versão de entrega também é versionada em paper/utfpr/article.pdf.
+Resultado local opcional: paper/utfpr/build/article.pdf. O PDF não é versionado no Git: GitHub Actions compila o LaTeX, publica o PDF como artefato do workflow [UTFPR article PDF](https://github.com/vitormattos/privacy-evidence/actions/workflows/utfpr-article.yml) e faz o deploy no GitHub Pages, juntamente com os formulários de revisão, em https://vitormattos.github.io/privacy-evidence/utfpr/article.pdf.
 
 Verifique os resultados:
 
     python3 scripts/research/verify-utfpr-paper.py
 
-O workflow UTFPR article PDF valida as contagens, compila o arquivo e publica artifact do GitHub Actions, sem publicar dados brutos.
+O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
 
 ## Fontes
 
@@ -41,3 +41,5 @@ Ver docs/research/utfpr-task1-methodological-audit.md para a matriz de aderênci
 ## Limites
 
 A pesquisa não comprova conformidade legal. RQ3 (reprodução independente), RQ4 (validade humana) e RQ5 (segunda população) continuam pendentes. O CI verifica compilação e consistência dos agregados versionados, não equivalendo à revisão por pares ou à reprodução externa integral.
+
+Para baixar pela CI, abra a execução concluída de **UTFPR article PDF** na aba Actions e selecione o artefato **privacy-evidence-utfpr-article**. Para acesso público direto, use a URL do GitHub Pages acima. O PDF **não** deve ser adicionado em commits nem na pasta site: ele será copiado para a publicação somente durante o workflow.
