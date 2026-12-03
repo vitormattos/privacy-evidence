@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+% SPDX-FileCopyrightText: 2026 Vitor Mattos
+% SPDX-License-Identifier: AGPL-3.0-or-later
+% Article format adapted from UTFPR student example:
+% https://github.com/arthurgregorio/artigo-pos/blob/master/latex/modelo_utfpr.tex
+\usepackage{babel} % Portable: TeX Live installations may omit texlive-lang-portuguese
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{booktabs,tabularx,amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setlength{\parindent}{1.2cm}
+\emergencystretch=3em
+\title{\textbf{Além da Web Mensurável: Perdas de Observabilidade e Proveniência em uma Pesquisa Empírica de Privacidade}}
+\author{Vitor Mattos\\ \small Universidade Tecnológica Federal do Paraná (UTFPR)\\ \small Engenharia de Software Empírica}
+\date{Dezembro de 2026}
+\begin{document}
+\maketitle
+\renewcommand{\abstractname}{Resumo}
+\renewcommand{\refname}{Referências}
+\begin{abstract}
+\noindent Pesquisas na Web podem confundir informação não observada com evidência negativa ao analisar somente sites acessíveis. Investigamos perdas de mensuração e seus efeitos com o software livre Privacy Evidence. De 2.993 registros declarados, 566 se tornaram unidades canônicas de sites, das quais somente 205 (36,22\%) foram mensuráveis. Em cinco desfechos de privacidade, apenas 264 unidades (46,64\%) tiveram resultados resolvidos. Tratar 302 observações não resolvidas como negativas reduziu as estimativas de prevalência em 53,36\% relativamente à análise de casos completos. Apresentamos contabilidade auditável da população, limites de identificação e discussão de replicação. Não inferimos conformidade legal, validade de detectores ou generalização.
+
+\smallskip\noindent\textbf{Palavras-chave:} engenharia de software empírica; Web; dados ausentes; proveniência; reprodutibilidade.
+\end{abstract}
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\noindent Web studies may conflate non-observation with negative evidence when analyzing only reachable sites. We study measurement attrition and its analytical effects using the open-source Privacy Evidence instrument. From 2,993 declared source records, 566 canonical website units were identified; only 205 (36.22\%) were measurable. Across five privacy-evidence outcomes, 264 units (46.64\%) were resolved. Treating 302 unresolved units as negative reduced prevalence estimates by 53.36\% compared with complete-case analysis. We provide auditable population accounting, identification bounds and replication considerations. No inference of legal compliance, validated detector accuracy or generalizability is supported.
+
+\smallskip\noindent\textbf{Keywords:} empirical software engineering; Web measurement; missing data; provenance.
+\end{abstract}
+
+\section{Introdução}
+Estudos empíricos sobre recursos disponíveis na Web dependem de etapas anteriores à análise: selecionar registros, normalizar endereços, filtrar itens, deduplicar referências, acessar documentos e identificar sinais. A população declarada inicialmente não coincide necessariamente com aquela que pode ser observada. Se essa transformação não for explicitada, falhas de acesso poderão ser confundidas com resultados negativos e denominadores diferentes poderão ser tratados como equivalentes.
+
+No domínio de privacidade, não encontrar determinado aviso durante uma coleta delimitada não comprova sua ausência em toda a organização. A situação jurídica de uma organização é ainda mais ampla e não pode ser inferida automaticamente de um sinal textual. Propomos tratar a perda de observabilidade e a proveniência como componentes explícitos do método empírico.
+
+Este artigo responde a duas perguntas: \textbf{QP1:} como a população declarada se transforma na população efetivamente mensurável, e em quais etapas ocorrem perdas? \textbf{QP2:} como representar a não observação altera denominadores e estimativas em comparação com casos completos e com a conversão ingênua de estados não resolvidos em negativos?
+
+As contribuições são (i) uma reconciliação auditável das etapas da população; (ii) uma distribuição das perdas de mensuração e de suas causas; e (iii) uma análise de sensibilidade de cinco desfechos, com limites de identificação. Outros objetivos do programa de pesquisa, como reprodução independente, validade dos detectores e aplicação a uma segunda população, são distinguidos dos resultados já produzidos.
+
+\section{Fundamentação e trabalhos relacionados}
+\subsection{Pesquisa empírica e construção de instrumentos}
+A pesquisa combina um artefato de engenharia e sua avaliação observacional, em linha com \emph{Design Science} \citep{wieringa2014}. A abordagem \emph{Goal--Question--Metric} (GQM) vincula o objetivo às perguntas e às medidas \citep{basili1994}. Estudos empíricos em engenharia de software exigem explicitar as unidades analisadas, escolhas do instrumento, incertezas e ameaças à validade \citep{wohlin2012,shull2008}.
+
+O Privacy Evidence registra registros de origem, recursos normalizados, unidades canônicas de site, documentos adquiridos, evidências e seus estados. Esses objetos pertencem a camadas diferentes: uma ocorrência observável não é, por si, uma conclusão regulatória. Sua implementação possibilita investigar a cadeia de medição, mas a existência do software não comprova a validade científica de todos os seus detectores.
+
+\subsection{Mensuração de privacidade na Web}
+OpenWPM oferece instrumentação de navegador e coleta de telemetria para pesquisas de privacidade \citep{openwpm}. O Website Evidence Collector (WEC), do European Data Protection Supervisor, preserva evidências de cookies, armazenamento e requisições \citep{wec}. Por isso, a automação de navegadores, a coleta em lote e a geração de evidências não são alegadas como inéditas. O foco deste artigo é mais específico: manter explícita a transformação da população entre registros declarados e unidades analisáveis, sem converter silenciosamente a falta de observação em ausência de sinal.
+
+O projeto contempla uma comparação controlada com WEC, mas seus resultados científicos não são utilizados aqui como prova de superioridade. Um resultado de execução de ferramenta não equivale necessariamente a sucesso de observação do recurso.
+
+\subsection{Reprodução, replicação e empacotamento}
+A reprodução determinística tenta regenerar produtos analíticos a partir das mesmas entradas preservadas, código e configuração. Uma replicação que readquire a Web está sujeita a mudanças temporais do conteúdo, do ambiente e das restrições de acesso. A literatura distingue repetições estritas e diferenciadas e enfatiza a necessidade de informar suas alterações e disponibilizar pacotes de laboratório com métodos e artefatos \citep{shull2008,carver2010}. Um repositório público e hashes de dados são relevantes, porém não substituem o teste real por uma equipe independente.
+
+\section{Método}
+\subsection{Desenho, contexto e unidade de análise}
+Foi desenvolvido um estudo observacional quantitativo de caso único, apoiado por um artefato de pesquisa. A população contém 2.993 registros de recursos digitais do contexto histórico de igrejas da Igreja Presbiteriana do Brasil. Esse universo foi selecionado por motivar o problema original, e não por ser amostra probabilística de organizações brasileiras.
+
+A execução congelada usa a observação histórica identificada abaixo. O protocolo era a versão 0.1.0-draft; a análise de perdas foi reconstruída do export original preservado, anterior ao módulo de exportação de atrito, sem nova coleta da Web.
+
+\begin{quote}\footnotesize\ttfamily
+ResearchRun: 01a10a29-cf8d-7711-8e6d-ec954e592cc2\\
+Workflow: 37260583969\\
+Commit: fa276f203ba6d95bfb0270b7fdfd71047d1c47f1\\
+Dataset SHA-256:\\
+094e991b22293d78a11bc18ec2fb191d612b66ecad65145466d22108db4bf022
+\end{quote}
+
+As unidades são: registro de origem, URL normalizável, referência elegível, unidade canônica de website e resultado por sinal. A transformação e a deduplicação são explicitadas antes de calcular a fração de unidades mensuráveis.
+
+\subsection{Operacionalização das questões de pesquisa}
+\begin{table}[htbp]
+\centering
+\caption{Rastreabilidade de questões, unidades e análises (GQM)}\label{tab:gqm}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{1.0cm}X X@{}}
+\toprule
+Questão & Unidade e variável & Evidência e análise \\
+\midrule
+QP1 & Registro de origem, unidade canônica, estado e motivo de falha & Contagens por etapa e taxa observável \\
+QP2 & Unidade canônica por desfecho, positivo, negativo ou não resolvido & Casos completos, contrafactual ingênuo e limites \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tratamento de dados não resolvidos}
+Cinco desfechos foram definidos antes da análise: aviso de privacidade, referência a lei de privacidade, contato de privacidade, divulgação de direitos dos titulares e aviso de cookies. Para cada desfecho, $P$ é a contagem de resultados positivos, $A$ representa negativos resolvidos e $U$ representa não resolvidos, sendo $N=P+A+U$. Compararam-se três abordagens:
+\begin{equation}
+\widehat{p}_{CC}=\frac{P}{P+A},\qquad
+\widehat{p}_{ing}=\frac{P}{N},\qquad
+p\in\left[\frac{P}{N},\frac{P+U}{N}\right].
+\label{eq:bounds}
+\end{equation}
+A prevalência em casos completos caracteriza somente o subconjunto resolvido. O segundo termo é um contrafactual intencionalmente ingênuo, que trata toda observação não resolvida como negativa. O intervalo oferece limites aritméticos de identificação sob ausência de informação sobre os casos não resolvidos: não é intervalo de confiança, não determina o mecanismo das ausências e não corrige erros de classificação.
+
+Uma análise complementar verificou a associação da mensurabilidade com características anteriores aos desfechos, usando testes exatos de Fisher e correção de Holm para múltiplas comparações. A não rejeição das hipóteses nulas não foi interpretada como demonstração de perdas aleatórias.
+
+\subsection{Rastreabilidade, ética e aderência à disciplina}
+As contagens foram conferidas com os três resultados JSON versionados no diretório \texttt{docs/research/results/}, identificados por sufixos \texttt{attrition-summary}, \texttt{missingness-sensitivity} e \texttt{selective-measurability}. Os nomes completos, o ResearchRun, os hashes e os comandos de verificação estão documentados no README do pacote LaTeX. Dados brutos de terceiros não são publicados indiscriminadamente, por possível presença de conteúdo protegido e dados pessoais incidentais.
+
+A tarefa da disciplina contempla entrevistas e grupos focais, análise temática, Grounded Theory, surveys, tipos de replicação e protocolos de empacotamento. A escolha do método, porém, deve decorrer da pergunta: QP1 e QP2 são quantitativas e observacionais. \textbf{Não} foram realizados entrevistas, grupos focais, surveys, codificação temática ou Grounded Theory no estudo relatado. Um futuro piloto de instrumento poderá produzir feedback humano, mas não é apresentado aqui como coleta concluída.
+
+\section{Resultados}
+\subsection{QP1: contabilidade da população e perda de mensuração}
+Dos 2.993 registros declarados, 658 eram normalizáveis como URL; 2.335 terminaram como indisponíveis para normalização. Entre os normalizados, 69 não eram elegíveis ao protocolo, restando 589 referências. A deduplicação removeu 23 referências elegíveis repetidas, produzindo 566 unidades canônicas de websites.
+
+\begin{table}[htbp]
+\centering
+\caption{Transformações e categorias terminais da população}\label{tab:flow}
+\small
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\toprule
+Etapa ou estado & Quantidade \\
+\midrule
+Registros declarados & 2.993 \\
+URLs normalizáveis & 658 \\
+Referências elegíveis & 589 \\
+Unidades canônicas & 566 \\
+\midrule
+Terminais: normalização indisponível & 2.335 \\
+Terminais: excluídos pelo protocolo & 69 \\
+Terminais: referências elegíveis duplicadas & 23 \\
+Terminais: mensuração integral & 193 \\
+Terminais: mensuração parcial & 12 \\
+Terminais: não mensurável & 361 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As seis categorias terminais reconciliam exatamente os 2.993 registros. No nível canônico, 193 unidades foram integralmente mensuradas, 12 parcialmente e 361 não puderam ser medidas. Logo, 205/566 unidades canônicas foram mensuráveis (36,22\%), e 361/566 (63,78\%) compõem a perda de mensuração. Seria incorreto usar os 2.993 registros declarados diretamente como denominador de unidades canônicas.
+
+Para as 361 unidades não mensuráveis, a principal causa registrada foi falha de DNS (228), seguida por desafio antibot (47), HTTP 429 (34), HTTP 404 (13), falha de TLS (11) e outras causas (28), incluindo HTTP 403, timeout e ausência de documento recuperado. Essas categorias descrevem o resultado operacional da medição, não necessariamente propriedades permanentes dos recursos.
+
+\subsection{QP2: sensibilidade das prevalências à não observação}
+Para cada um dos cinco desfechos, 264 unidades tiveram classificação resolvida e 302 permaneceram não resolvidas entre 566 unidades canônicas, isto é, cobertura de 46,64\%. Os estimadores geraram resultados divergentes, conforme a Tabela~\ref{tab:missing}.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensibilidade das estimativas ao tratamento de não resolvidos}\label{tab:missing}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Desfecho & Completo & Ingênuo & $\Delta$ (pp) & Limites \\
+\midrule
+Aviso de privacidade & 15,53\% & 7,24\% & $-8,29$ & 7,24--60,60\% \\
+Referência à lei & 6,82\% & 3,18\% & $-3,64$ & 3,18--56,54\% \\
+Contato de privacidade & 3,79\% & 1,77\% & $-2,02$ & 1,77--55,12\% \\
+Direitos do titular & 4,17\% & 1,94\% & $-2,22$ & 1,94--55,30\% \\
+Aviso de cookies & 15,15\% & 7,07\% & $-8,08$ & 7,07--60,42\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para aviso de privacidade, por exemplo, ocorreram 41 estados positivos, 223 negativos resolvidos e 302 não resolvidos. A razão por casos completos é $41/264=15,53\%$; convertendo todos os não resolvidos em negativos, obtém-se $41/566=7,24\%$. A redução relativa é de 53,36\%. O mesmo percentual aparece nos cinco sinais porque a cobertura e os denominadores são iguais, e \textbf{não} corresponde a cinco efeitos independentes.
+
+Os limites são amplos: para aviso de privacidade, 7,24--60,60\%. Assim, a evidência observada não identifica a prevalência verdadeira na população canônica sem hipóteses adicionais sobre os casos não resolvidos.
+
+\subsection{Análise complementar de mensurabilidade seletiva}
+Sites institucionais foram mensuráveis em 190/512 casos (37,11\%), contra 15/54 (27,78\%) de páginas hospedadas por terceiros. A diferença descritiva foi de 9,33 pontos percentuais e a razão de chances, de 1,53, mas não houve suporte inferencial após ajuste de Holm ($p_{\mathrm{aj}}=0,7373$). Unidades de grupos duplicados tiveram 37,50\% de mensurabilidade, contra 36,20\% dos casos únicos ($p_{\mathrm{aj}}=1$). O esquema das URLs não variou nas unidades normalizadas, impedindo esse teste. A ausência de significância não prova que as perdas ocorram aleatoriamente.
+
+\section{Discussão}
+\subsection{O denominador é parte do resultado}
+A transição de 2.993 registros declarados para 566 unidades canônicas e 205 mensuráveis mostra que a definição da população analítica depende de decisões e falhas ao longo do pipeline. Reportar apenas sites acessíveis ocultaria o processo de seleção. A contabilidade por etapa permite separar exclusões legítimas do protocolo, referências duplicadas e falhas de observação.
+
+\subsection{A ausência de observação não é resposta negativa}
+A comparação entre casos completos e tratamento ingênuo é uma análise de sensibilidade, não uma inferência causal sobre o Privacy Evidence. Os 302 casos não resolvidos poderiam conter tanto sinais positivos quanto negativos. A amplitude dos limites representa a incerteza que seria artificialmente removida se os estados fossem tratados como ausências confirmadas.
+
+\subsection{Limites do instrumento de pesquisa}
+O sistema implementa proveniência, detecção, revisão e exportação, porém testes de software não substituem avaliação dos detectores com referência humana independente. O estudo não demonstra conformidade com a LGPD, precisão dos detectores, superioridade sobre WEC ou transferência dos resultados para outras populações. Um desenho quantitativo bem delimitado é mais defensável que incorporar técnicas de entrevistas, surveys ou Grounded Theory sem dados adequados.
+
+\section{Ameaças à validade}
+\textbf{Validade de constructo.} Evidência detectada em material preservado não representa privacidade organizacional ou conformidade legal. A avaliação humana final dos detectores ainda não foi concluída; os percentuais por sinal representam saídas do instrumento, não taxas validadas de práticas externas.
+
+\textbf{Validade interna e de conclusão.} Trata-se de estudo observacional, incapaz de demonstrar efeitos causais. O tratamento ingênuo é uma hipótese contrafactual utilizada para testar sensibilidade, não uma recomendação. Os testes de seletividade avaliam preditores limitados e possuem baixa capacidade de detectar relações nos estratos pequenos.
+
+\textbf{Validade externa.} A população do caso IPB não é uma amostra probabilística de organizações brasileiras. Seus padrões de acesso, bloqueio e conteúdo podem diferir de outras populações ou períodos.
+
+\textbf{Reprodutibilidade.} A análise QP1 deriva de uma reconstrução determinística de export anterior ao módulo dedicado de perdas. Os hashes e a documentação permitem conferir a origem declarada dos agregados, mas não garantem disponibilidade duradoura de todos os artefatos brutos. Uma reprodução independente por não implementador e um pacote científico com DOI ainda não estão comprovados.
+
+\textbf{Viés do pesquisador.} A seleção do caso decorre de investigação anterior relacionada ao pesquisador. O congelamento de categorias e denominadores reduz a margem de interpretação retrospectiva, mas não a elimina.
+
+\section{Pacote de replicação e ética}
+O código, os protocolos e os JSONs derivados estão disponíveis em \url{https://github.com/vitormattos/privacy-evidence}. O ResearchRun da análise é \path{01a10a29-cf8d-7711-8e6d-ec954e592cc2} e o workflow original é \texttt{37260583969}. A proveniência dos agregados é registrada nos arquivos de resultados e seus hashes. A identidade de um artefato histórico não implica que ele permaneça disponível no GitHub Actions.
+
+O pacote desta entrega contém a fonte LaTeX, referências, instruções de compilação e verificação automatizada das contagens reportadas. Trata-se de um pacote de apresentação e auditoria dos resultados agregados, não de uma reprodução externa integral da coleta. HTML bruto, cookies e capturas de terceiros continuam sujeitos a minimização e restrição de acesso, mesmo quando as páginas observadas eram públicas.
+
+\section{Conclusão}
+O estudo identificou perda substancial de mensurabilidade: 2.993 registros declarados produziram 566 unidades canônicas, das quais somente 205 (36,22\%) eram mensuráveis integral ou parcialmente. Em cinco desfechos de evidências de privacidade, apenas 264 unidades (46,64\%) tiveram resultados resolvidos. Tratar 302 não resolvidos como negativos reduziu as estimativas de prevalência em 53,36\% em relação a casos completos.
+
+A conclusão é metodológica: a perda de mensuração deve ser explicitamente contabilizada, e informação não observada não pode ser automaticamente considerada negativa. Ainda não há comprovação de validade externa, precisão final dos detectores, conformidade jurídica, reprodução independente ou superioridade sobre coletores existentes. Essas são etapas adicionais da pesquisa, não resultados desta versão acadêmica.
+
+\begingroup
+\singlespacing
+\small
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}
