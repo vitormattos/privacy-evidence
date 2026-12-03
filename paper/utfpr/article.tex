@@ -47,7 +47,7 @@ As contribuições são (i) uma reconciliação auditável das etapas da popula�
 
 \section{Fundamentação e trabalhos relacionados}
 \subsection{Pesquisa empírica e construção de instrumentos}
-A pesquisa combina um artefato de engenharia e sua avaliação observacional, em linha com \emph{Design Science} \citep{wieringa2014}. A abordagem \emph{Goal--Question--Metric} (GQM) vincula o objetivo às perguntas e às medidas \citep{basili1994}. Estudos empíricos em engenharia de software exigem explicitar as unidades analisadas, escolhas do instrumento, incertezas e ameaças à validade \citep{wohlin2012,shull2008}.
+A pesquisa combina um artefato de engenharia e sua avaliação observacional, em linha com \emph{Design Science} \citep{wieringa2014} e com o repertório contemporâneo de métodos empíricos em engenharia de software \citep{felderer2020}. A abordagem \emph{Goal--Question--Metric} (GQM) vincula o objetivo às perguntas e às medidas \citep{basili1994}. Estudos empíricos em engenharia de software exigem explicitar as unidades analisadas, escolhas do instrumento, incertezas e ameaças à validade \citep{wohlin2012,shull2008}.
 
 O Privacy Evidence registra registros de origem, recursos normalizados, unidades canônicas de site, documentos adquiridos, evidências e seus estados. Esses objetos pertencem a camadas diferentes: uma ocorrência observável não é, por si, uma conclusão regulatória. Sua implementação possibilita investigar a cadeia de medição, mas a existência do software não comprova a validade científica de todos os seus detectores.
 
@@ -57,7 +57,7 @@ OpenWPM oferece instrumentação de navegador e coleta de telemetria para pesqui
 O projeto contempla uma comparação controlada com WEC, mas seus resultados científicos não são utilizados aqui como prova de superioridade. Um resultado de execução de ferramenta não equivale necessariamente a sucesso de observação do recurso.
 
 \subsection{Reprodução, replicação e empacotamento}
-A reprodução determinística tenta regenerar produtos analíticos a partir das mesmas entradas preservadas, código e configuração. Uma replicação que readquire a Web está sujeita a mudanças temporais do conteúdo, do ambiente e das restrições de acesso. A literatura distingue repetições estritas e diferenciadas e enfatiza a necessidade de informar suas alterações e disponibilizar pacotes de laboratório com métodos e artefatos \citep{shull2008,carver2010}. Um repositório público e hashes de dados são relevantes, porém não substituem o teste real por uma equipe independente.
+A reprodução determinística tenta regenerar produtos analíticos a partir das mesmas entradas preservadas, código e configuração. Uma replicação que readquire a Web está sujeita a mudanças temporais do conteúdo, do ambiente e das restrições de acesso. A literatura distingue repetições estritas e diferenciadas \citep{shull2008,brooks2008,gomez2010} e enfatiza a necessidade de informar suas alterações e disponibilizar pacotes de laboratório com métodos e artefatos \citep{carver2010}. Um repositório público e hashes de dados são relevantes, porém não substituem o teste real por uma equipe independente.
 
 \section{Método}
 \subsection{Desenho, contexto e unidade de análise}
@@ -105,7 +105,7 @@ Uma análise complementar verificou a associação da mensurabilidade com caract
 \subsection{Rastreabilidade, ética e aderência à disciplina}
 As contagens foram conferidas com os três resultados JSON versionados no diretório \texttt{docs/research/results/}, identificados por sufixos \texttt{attrition-summary}, \texttt{missingness-sensitivity} e \texttt{selective-measurability}. Os nomes completos, o ResearchRun, os hashes e os comandos de verificação estão documentados no README do pacote LaTeX. Dados brutos de terceiros não são publicados indiscriminadamente, por possível presença de conteúdo protegido e dados pessoais incidentais.
 
-A tarefa da disciplina contempla entrevistas e grupos focais, análise temática, Grounded Theory, surveys, tipos de replicação e protocolos de empacotamento. A escolha do método, porém, deve decorrer da pergunta: QP1 e QP2 são quantitativas e observacionais. \textbf{Não} foram realizados entrevistas, grupos focais, surveys, codificação temática ou Grounded Theory no estudo relatado. Um futuro piloto de instrumento poderá produzir feedback humano, mas não é apresentado aqui como coleta concluída.
+A tarefa da disciplina contempla entrevistas semiestruturadas e grupos focais \citep{hove2005,felderer2020}, síntese temática \citep{cruzes2011}, Grounded Theory \citep{stol2016}, desenho de surveys \citep{linaker2015}, tipos de replicação \citep{gomez2010,shull2008} e protocolos de empacotamento \citep{carver2010,brooks2008}. A escolha do método, porém, deve decorrer da pergunta: QP1 e QP2 são quantitativas e observacionais. \textbf{Não} foram realizadas entrevistas, grupos focais, surveys, codificação temática ou Grounded Theory no estudo relatado. Ademais, síntese temática de estudos secundários não deve ser confundida com análise primária de entrevistas. Um futuro piloto poderá produzir feedback humano, mas não é apresentado como coleta concluída.
 
 \section{Resultados}
 \subsection{QP1: contabilidade da população e perda de mensuração}

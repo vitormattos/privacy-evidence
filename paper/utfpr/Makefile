@@ -8,10 +8,12 @@ all: pdf
 
 verify:
 	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-paper.py
+	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-bibliography.py
 
 pdf: verify
 	mkdir -p build
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build article.tex
+	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-bibliography.py --compiled
 
 clean:
 	$(LATEXMK) -C -output-directory=build article.tex

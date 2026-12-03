@@ -25,6 +25,12 @@ Verifique os resultados:
 
 O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
 
+## Bibliografia BibTeX
+
+As referencias bibliograficas tem uma unica origem versionada: paper/utfpr/references.bib. O artigo usa comandos de citacao BibTeX (citep via natbib, bibliographystyle plainnat e bibliography references). O arquivo build/article.bbl e gerado automaticamente pelo latexmk no GitHub Actions e nunca entra no Git.
+
+O validador scripts/research/verify-utfpr-bibliography.py confere as chaves citadas contra as referencias, exige os autores metodologicos da Tarefa 1 e, apos a compilacao, confere cada bibitem gerado pelo BibTeX. A integracao falha caso uma referencia fique sem citacao ou uma citacao fique sem entrada bibliografica.
+
 ## Fontes
 
 - ResearchRun 01a10a29-cf8d-7711-8e6d-ec954e592cc2;
