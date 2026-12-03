@@ -6,11 +6,23 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'paper/utfpr/**'
+      - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-bibliography.py'
+      - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
+      - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
+      - 'docs/research/results/ipb-2026-10-05-selective-measurability.json'
       - '.github/workflows/pages.yml'
       - 'tests/Browser/pages.test.mjs'
   pull_request:
     paths:
       - 'site/**'
+      - 'paper/utfpr/**'
+      - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-bibliography.py'
+      - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
+      - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
+      - 'docs/research/results/ipb-2026-10-05-selective-measurability.json'
       - '.github/workflows/pages.yml'
       - 'tests/Browser/pages.test.mjs'
 
@@ -40,10 +52,31 @@ jobs:
           name: reviewer-pages-screenshots
           path: /tmp/reviewer-pages-screenshots
           if-no-files-found: error
+      - name: Install LaTeX dependencies for publication
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-latex-base texlive-latex-recommended \
+            lmodern poppler-utils
+      - name: Build UTFPR PDF for Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! git ls-files --error-unmatch paper/utfpr/article.pdf >/dev/null 2>&1
+          make -C paper/utfpr pdf
+          test -s paper/utfpr/build/article.pdf
+          pdfinfo paper/utfpr/build/article.pdf | grep '^Pages:'
+          mkdir -p site/utfpr
+          cp paper/utfpr/build/article.pdf site/utfpr/article.pdf
+          test -s site/index.html
+          test -s site/utfpr/article.pdf
+          sha256sum site/utfpr/article.pdf
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6
-      - name: Upload approved public HTML only
+      - name: Upload reviewed HTML and CI-generated PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:

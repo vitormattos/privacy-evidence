@@ -11,6 +11,8 @@ const { chromium } = require('playwright');
 const formPath = 'runs/01a0fe51-0926-7f3c-9353-3185879b900a/reviewer-test.html';
 const site = new URL('../../site/', import.meta.url);
 const html = await readFile(new URL(formPath, site), 'utf8');
+const landingHtml = await readFile(new URL('index.html', site), 'utf8');
+assert.match(landingHtml, /href="utfpr\/article\.pdf"/);
 const packageData = JSON.parse(html.match(/const packageData = (.*);\n/)[1]);
 
 test('approved public packet has blank answers and no original page documents', () => {
