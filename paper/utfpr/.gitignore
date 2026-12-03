@@ -9,4 +9,5 @@
 *.log
 *.out
 *.pdf
+!article.pdf
 *.synctex.gz

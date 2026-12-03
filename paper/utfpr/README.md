@@ -17,7 +17,7 @@ Da raiz do projeto:
 
     make -C paper/utfpr pdf
 
-Resultado: paper/utfpr/build/article.pdf.
+Resultado: paper/utfpr/build/article.pdf. Uma cópia da versão de entrega também é versionada em paper/utfpr/article.pdf.
 
 Verifique os resultados:
 
