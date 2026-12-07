@@ -19,7 +19,7 @@ Empirical studies of public websites may lose substantial portions of their inte
 
 Privacy Evidence is a research instrument that preserves source records and the provenance of each transformation, applies a versioned acquisition protocol, distinguishes observable evidence from missing observations, and prepares evidence for independent human assessment. It supports empirical investigation of **measurement attrition, missingness, reproducibility and detector validity**. The object of measurement is what a website exposes under a specified protocol—not the legal compliance of the organization behind it.
 
-The software originates from a 2025 study of digital resources declared by churches of the Igreja Presbiteriana do Brasil (IPB). Its measurement model is intended to be applicable to other web populations, although cross-population transfer has not yet been established empirically.
+The software originates from a 2025 study of digital resources declared by churches of the Igreja Presbiteriana do Brasil (IPB). Its measurement model is intended to be applicable to other web populations, although cross-population transfer has not yet been established empirically. The research program also prepares a separate **AI-assisted semantic evidence-qualification experiment**; generative AI did not produce the reported 2026 population or detector statistics.
 
 ## Research questions and contributions
 
@@ -47,6 +47,22 @@ source records and original URLs
 
 The protocol keeps `present`, `absent`, `unknown`, `unavailable`, `invalid`, `excluded` and `not-applicable` distinct. In particular, inability to retrieve a site is **not** evidence that it lacks a privacy notice.
 
+## AI-assisted evidence qualification and human reference
+
+**Two kinds of qualification must not be conflated.** In the evaluated pipeline, URL normalization, website-type classification, eligibility and deduplication use versioned deterministic rules (see [`ResourceClassifier`](src/Source/ResourceClassifier.php)). The five published privacy-signal outcomes come from the project's automated detectors, **not from a generative model**.
+
+A complementary, **prepared but not yet scientifically validated** protocol studies whether AI agents can semantically qualify *preserved website evidence* by suggesting labels, evidence excerpts and rationales, and whether they help prioritize ambiguous cases for review. It defines three distinct conditions:
+
+| Condition | Who decides the evidence label? | Role in evaluation |
+| --- | --- | --- |
+| **H0 — independent human** | A person, blinded to detector and model predictions | Human-reference observations; a conversational AI, if used, merely presents scripted cases and transcribes explicit human decisions |
+| **A0 — AI-only** | A named language model using the frozen rubric and permitted evidence packet | Model-generated candidate labels, stored as `ai_suggestion`, **never as human ground truth** |
+| **HA — AI-assisted human** | A person who sees and may revise AI suggestions | Separate assisted-review condition; susceptible to anchoring, not a substitute for H0 |
+
+The planned comparison requires the *same authorized, minimized evidence packets* across conditions, versioned prompts, model identifiers, input hashes, cited evidence spans, abstentions and recorded human changes. Two independent H0 reviews and agreement measurement must precede adjudication. Restricted HTML, cookies, screenshots or incidental personal data cannot be sent to external models without explicit research authorization.
+
+The [LLM/human annotation comparison proposal](docs/research/ai-annotation-comparison-proposal.md), [H0 conversational pilot](docs/research/conversational-review-pilot.md) and [human-review validation methodology](docs/research/gold-dataset.md) describe the design and its gates. Only a **synthetic conversational rehearsal** is currently prepared; no independent human validation, AI-vs-human accuracy estimate or real-data comparison is claimed.
+
 ## Empirical findings: frozen IPB run (2026)
 
 The [frozen population analysis](docs/research/results/ipb-2026-10-05-attrition-summary.json) reports:
@@ -65,7 +81,7 @@ The pipeline produced **205 fully or partly measurable websites (36.22% of 566 c
 
 In the derived detector output, **41 privacy-notice** and **40 cookie-notice** signals were positive. For each of five predeclared privacy signals, **264 of 566 canonical units had a resolved evidence state** and 302 remained unresolved. Treating unresolved cases as negative lowers prevalence estimates by **53.36% relative to the resolved-case analysis**. The 264 resolved evidence classifications and 205 measurable acquisition outcomes are different layers of the analysis and should not be conflated.
 
-These figures describe **automated observations**, not confirmed detector precision and not organization-level legal compliance. Complete tables, definitions and sensitivity analyses are available in the article and the versioned research results.
+These figures describe **automated, non-LLM observations**, not confirmed detector precision, model accuracy or organization-level legal compliance. **No A0/HA model predictions contributed to the 205-site, 41-notice or 40-cookie counts.** Complete tables, definitions and sensitivity analyses are available in the article and the versioned research results.
 
 ## Research artifacts and reproducibility
 
@@ -88,7 +104,7 @@ make -C paper/utfpr pdf
 
 ## Validity, ethics and current research status
 
-The repository includes a synthetic rehearsal and an instrument for independent human review, but a completed non-implementer human-reference study and adjudicated gold dataset are **not** claimed. External WEC comparison, independent reproduction and second-population transferability require further scientific validation. The status of these gates is documented in the [research roadmap](https://github.com/vitormattos/privacy-evidence/issues/88).
+The repository includes a synthetic rehearsal, AI-oriented qualification prompts and an instrument for independent human review, but a completed non-implementer human-reference study, real-data A0/HA comparison and adjudicated gold dataset are **not** claimed. External WEC comparison, independent reproduction and second-population transferability require further scientific validation. The status of these gates is documented in the [research roadmap](https://github.com/vitormattos/privacy-evidence/issues/88).
 
 Website evidence cannot establish legal compliance, effective exercise of data-subject rights, internal organizational processes or the absence of a document from every channel. Raw research artifacts may contain personal data, cookies or untrusted content and are not indiscriminately redistributed. See the [validity guidance](docs/research/validity-threats.md) and [security policy](SECURITY.md).
 

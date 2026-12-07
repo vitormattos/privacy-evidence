@@ -30,13 +30,13 @@ O preparo do TeX na CI usa scripts/ci/setup-utfpr-latex.sh: instala apenas as fe
 
 ## Bibliografia com estilo ABNT
 
-As 18 referencias sao mantidas exclusivamente em paper/utfpr/references.bib; as citacoes usam cite e citeonline do pacote abntex2cite, com o estilo abntex2-alf. E a mesma ferramenta utilizada no trabalho academico do Seminario Simonton de 2025. O BibTeX gera o arquivo .bbl na CI, e o validador scripts/research/verify-utfpr-bibliography.py confere as chaves e a compilacao. A formatacao segue a convencao do abntex2cite da monografia, embora essa ferramenta nao garanta integralmente a edicao mais recente das normas ABNT.
+As 21 referencias sao mantidas exclusivamente em paper/utfpr/references.bib; as citacoes usam cite e citeonline do pacote abntex2cite, com o estilo abntex2-alf. E a mesma ferramenta utilizada no trabalho academico do Seminario Simonton de 2025. O BibTeX gera o arquivo .bbl na CI, e o validador scripts/research/verify-utfpr-bibliography.py confere as chaves e a compilacao. A formatacao segue a convencao do abntex2cite da monografia, embora essa ferramenta nao garanta integralmente a edicao mais recente das normas ABNT.
 
 ## Origem empirica e comparabilidade
 
 O estudo de 2025 foi concluido em 20 de junho de 2025 e publicado na monografia A comunhao dos santos frente aos dilemas da etica digital (https://github.com/vitormattos/monografia-teologia). O instrumento atual processou uma nova coleta do diretorio publico relacionado ao Anuario IPB, obtido via iCalvinus em 5 de outubro de 2026. O quadro amostral e os criterios de sites ativos ou mensuraveis diferem entre as duas observacoes; 219 e 205 sao quantitativos proximos, nao uma concordancia caso a caso.
 
-A avaliacao humana H0/A0/HA e um protocolo de pesquisa preparado e ainda nao executado com os requisitos de validacao independente. O artigo descreve resultados de extracao e deteccao automatizada e separa-os das futuras decisoes humanas.
+A qualificacao estrutural de URLs e sites na execucao de 2026 utilizou regras deterministicas e detectores automatizados, sem classificacao por modelos generativos. A qualificacao semantica de evidencias por agentes de IA e um protocolo de pesquisa distinto: A0 (modelo sugere), H0 (humano decide sem previsoes) e HA (humano avalia sugestoes). A avaliacao humana H0/A0/HA e um protocolo de pesquisa preparado e ainda nao executado com os requisitos de validacao independente. O artigo descreve resultados de extracao e deteccao automatizada e separa-os das futuras decisoes humanas.
 
 ## Fontes
 

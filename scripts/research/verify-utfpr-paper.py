@@ -108,6 +108,19 @@ def main() -> None:
     bibliography = (ROOT / "paper" / "utfpr" / "references.bib").read_text(encoding="utf-8")
     assert "@misc{privacyevidence2026," in bibliography
     assert "url         = {" + repository + "}" in bibliography
+    # The first paper's quantitative findings must not be attributed to AI agents.
+    for fragment in (
+        "não modelos generativos",
+        "qualificação semântica",
+        "Dois julgamentos humanos independentes",
+        "nenhuma métrica de acurácia",
+        "A0 não é referência humana",
+        "HA não é independente",
+        r"p{3.8cm}rX",
+    ):
+        assert fragment in article, f"AI/measurement boundary missing: {fragment}"
+    for ref in ("gilardi2023", "bavaresco2025", "schroeder2025"):
+        assert r"\cite{" + ref + "}" in article, f"AI bibliography not cited: {ref}"
     assert r"\section{Método}" in article
     assert r"\section{Ameaças à validade e controles adotados}" in article
     for fragment in ["2.993", "566", "36,22", "53,36", "46,64", "0,7373", "2.935", "219", "2025", "5 de outubro de 2026", "41", "40", "302", "264"]:
