@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Vitor Mattos
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Reject UTM tracking parameters in UTFPR article sources and clickable PDF links.
+"""Reject UTM tracking parameters in public research docs and clickable PDF links.
 
-Source checks run before LaTeX; --pdf also examines the final PDF annotations.
-The actual article uses clean URLs already, so this guards against regressions.
+The repository is the source of truth for clean URLs; external applications
+may modify the browser address when opening a link, which this cannot control.
 """
 from __future__ import annotations
 
@@ -17,10 +17,27 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / "paper" / "utfpr"
-FILES = (PAPER / "article.tex", PAPER / "references.bib")
 PDF = PAPER / "build" / "article.pdf"
+CANONICAL_PDF = "https://vitormattos.github.io/privacy-evidence/utfpr/article.pdf"
+PUBLIC_GLOBS = (
+    "README.md",
+    "CITATION.cff",
+    "docs/**/*.md",
+    "paper/**/*.md",
+    "paper/**/*.tex",
+    "paper/**/*.bib",
+    "site/**/*.html",
+)
 
 URL_RE = re.compile(r"https?://[^\s{}<>\\]+")
+
+
+def public_sources() -> list[Path]:
+    """Check all maintained research/publication documentation, not test fixtures."""
+    return sorted({
+        path for pattern in PUBLIC_GLOBS for path in ROOT.glob(pattern)
+        if path.is_file()
+    })
 
 
 def tracker_names(url: str) -> list[str]:
@@ -55,14 +72,33 @@ def pdf_urls() -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pdf", action="store_true", help="also check PDF hyperlinks")
+    parser.add_argument("--self-test", action="store_true", help="verify UTM detection cases")
     args = parser.parse_args()
 
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if f"]({CANONICAL_PDF})" not in readme:
+        raise AssertionError("Research README must link to the canonical published PDF")
+    expected_copyable = chr(96) * 3 + "text\n" + CANONICAL_PDF + "\n" + chr(96) * 3
+    if expected_copyable not in readme:
+        raise AssertionError("Research README must present a copyable canonical PDF URL")
+
     source_count = 0
-    for path in FILES:
+    for path in public_sources():
         urls = URL_RE.findall(path.read_text(encoding="utf-8"))
-        if not urls:
-            raise AssertionError(f"No URLs were found in {path}")
         source_count += check(urls, str(path.relative_to(ROOT)))
+
+    if args.self_test:
+        for url in (
+            CANONICAL_PDF + "?utm_source=chatgpt.com#cite.basili1994",
+            "https://example.org/?UTM_campaign=research",
+            "https://example.org/?utm%5Fmedium=email",
+            "https://example.org/?x=1&amp;utm_term=privacy",
+            "https://example.org/#utm_content=link",
+        ):
+            if not tracker_names(url):
+                raise AssertionError(f"UTM regression test failed: {url}")
+        if tracker_names(CANONICAL_PDF + "#cite.basili1994"):
+            raise AssertionError("Clean PDF URL falsely flagged")
 
     pdf_count = 0
     if args.pdf:
