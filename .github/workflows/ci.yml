@@ -14,6 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  research-links:
+    name: Research documentation and UTM-free links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/research/verify-utfpr-links.py --self-test
+
   composer:
     name: Composer validate and audit
     runs-on: ubuntu-latest
