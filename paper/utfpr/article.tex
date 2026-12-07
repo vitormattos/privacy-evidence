@@ -29,13 +29,13 @@
 \renewcommand{\abstractname}{Resumo}
 \renewcommand{\refname}{Referências}
 \begin{abstract}
-\footnotesize\noindent A pesquisa sobre sites de igrejas da Igreja Presbiteriana do Brasil (IPB) havia identificado manualmente 219 endereços ativos em 2025, mas reconstruir suas decisões de filtragem exigia procedimentos parcialmente manuais. Este artigo avalia um protocolo auditável implementado no software livre \href{https://github.com/vitormattos/privacy-evidence}{Privacy Evidence}, que preserva a origem, qualifica URLs, registra exclusões e duplicatas, obtém páginas e identifica sinais públicos de privacidade. Em 5 de outubro de 2026, 2.993 registros do diretório originaram 566 sites canônicos, dos quais 205 foram mensuráveis: quantidade próxima dos 219 endereços ativos anteriormente encontrados, embora os critérios difiram. Detectaram-se 41 indícios positivos de aviso de privacidade e 40 de aviso de cookies. Atribuir resultados negativos a 302 unidades não resolvidas reduziu estimativas em 53,36\% frente aos 264 casos resolvidos. O estudo demonstra um processo de seleção rastreável e explicita o efeito analítico de resultados indisponíveis. A validação humana das classificações automatizadas permanece como etapa posterior.
+\footnotesize\noindent A pesquisa sobre sites de igrejas da Igreja Presbiteriana do Brasil (IPB) havia identificado manualmente 219 endereços ativos em 2025, mas reconstruir suas decisões de filtragem exigia procedimentos parcialmente manuais. Este artigo avalia um protocolo auditável implementado no software livre \href{https://github.com/vitormattos/privacy-evidence}{Privacy Evidence}, que preserva a origem, qualifica URLs, registra exclusões e duplicatas, obtém páginas e identifica sinais públicos de privacidade. Em 5 de outubro de 2026, 2.993 registros do diretório originaram 566 sites canônicos, dos quais 205 foram mensuráveis: quantidade próxima dos 219 endereços ativos anteriormente encontrados, embora os critérios difiram. Detectaram-se 41 indícios positivos de aviso de privacidade e 40 de aviso de cookies. Atribuir resultados negativos a 302 unidades não resolvidas reduziu estimativas em 53,36\% frente aos 264 casos resolvidos. O estudo demonstra um processo de seleção rastreável e explicita o efeito analítico de resultados indisponíveis. O projeto também prepara uma qualificação semântica de evidências por agentes de IA, com comparação futura a julgamentos humanos independentes; nenhum agente generativo participou dos resultados numéricos aqui apresentados.
 
 \smallskip\noindent\textbf{Palavras-chave:} engenharia de software empírica; rastreabilidade; amostragem; mensuração da Web; privacidade; reprodutibilidade.
 \end{abstract}
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-\footnotesize\noindent A 2025 study manually identified 219 active church-related Web addresses in the Brazilian Presbyterian Church (IPB), but reconstructing its filtering decisions required partly manual procedures. This article evaluates an auditable protocol implemented by the open-source \href{https://github.com/vitormattos/privacy-evidence}{Privacy Evidence} instrument, which preserves source records, qualifies URLs, tracks exclusions and duplicates, acquires pages and detects public privacy signals. On October 5, 2026, 2,993 directory records produced 566 canonical websites, 205 of which were measurable: a count close to the historical 219 active addresses, although criteria differ. Automated detection yielded 41 positive privacy-notice signals and 40 cookie-notice signals. Treating 302 unresolved units as negative reduced estimates by 53.36\% compared with 264 resolved cases. The study demonstrates traceable website selection and the analytical consequences of unavailable observations. Independent human validation of detector outputs remains future work.
+\footnotesize\noindent A 2025 study manually identified 219 active church-related Web addresses in the Brazilian Presbyterian Church (IPB), but reconstructing its filtering decisions required partly manual procedures. This article evaluates an auditable protocol implemented by the open-source \href{https://github.com/vitormattos/privacy-evidence}{Privacy Evidence} instrument, which preserves source records, qualifies URLs, tracks exclusions and duplicates, acquires pages and detects public privacy signals. On October 5, 2026, 2,993 directory records produced 566 canonical websites, 205 of which were measurable: a count close to the historical 219 active addresses, although criteria differ. Automated detection yielded 41 positive privacy-notice signals and 40 cookie-notice signals. Treating 302 unresolved units as negative reduced estimates by 53.36\% compared with 264 resolved cases. The study demonstrates traceable website selection and the analytical consequences of unavailable observations. A separate protocol prepares AI-agent semantic evidence qualification for comparison with independent human judgments; generative agents did not produce the numerical results reported here.
 
 \smallskip\noindent\textbf{Keywords:} empirical software engineering; traceability; sampling; Web measurement; privacy; reproducibility.
 \end{abstract}
@@ -48,7 +48,7 @@ Ao tentar reconstruir o estudo, surgiu uma pergunta de engenharia de software: c
 
 Para enfrentar essa dificuldade, foi construído o \href{https://github.com/vitormattos/privacy-evidence}{\emph{Privacy Evidence}} \cite{privacyevidence2026}, um instrumento livre que organiza a investigação em etapas explícitas: importação de registros, normalização dos endereços, identificação do tipo de recurso, verificação de elegibilidade, deduplicação, aquisição controlada de páginas, detecção de sinais de privacidade e exportação de resultados com proveniência. O produto da execução não é apenas uma contagem final; é uma trilha de decisões que permite conferir de onde cada unidade veio, por que ela foi incluída ou excluída e quais restrições impediram sua análise.
 
-O projeto também prevê uma etapa de validação das evidências: os resultados de detectores ou agentes de inteligência artificial podem servir como \emph{sugestões}, mas a referência de avaliação deve ser construída a partir de classificações independentes de pessoas, preservadas antes da resolução de discordâncias. Um protocolo conversacional versionado orienta essas revisões sem sugerir respostas ao participante. Nesta versão do artigo, essa etapa é descrita como parte do desenho do instrumento, e \textbf{não} como pesquisa humana já concluída. A avaliação empírica aqui apresentada se concentra nas etapas efetivamente executadas e em seus resultados auditáveis.
+Duas atividades merecem ser diferenciadas. Na execução de 2026, a \emph{qualificação estrutural dos sites}---normalização, classificação dos recursos, elegibilidade e deduplicação---utilizou regras determinísticas. A extração dos cinco sinais de privacidade também empregou detectores automatizados, mas \textbf{não modelos generativos}. Como extensão metodológica, o projeto preparou a \emph{qualificação semântica de evidências por agentes de IA}: modelos poderão propor rótulos e justificativas sobre material preservado, sujeitos a confronto com avaliações humanas independentes. Há ainda um protocolo conversacional em que a IA apresenta casos e transcreve, sem inferi-las, as respostas da pessoa. Nenhuma dessas condições gerou as contagens deste artigo, que se restringe às etapas executadas e seus resultados auditáveis.
 
 Formularam-se duas questões de pesquisa: \textbf{QP1}: como uma população declarada de recursos digitais se transforma em um conjunto qualificado e mensurável de sites, e quais critérios explicam suas perdas? \textbf{QP2}: em que medida a decisão de tratar informações não observadas como ausentes modifica as estimativas de evidências de privacidade? A contribuição é dupla: demonstrar a viabilidade de uma triagem verificável, que voltou a produzir um conjunto de pouco mais de duzentos sites examináveis, e mostrar quantitativamente por que a interpretação desses resultados depende da proveniência e dos estados de observação.
 
@@ -70,8 +70,8 @@ Por fim, a avaliação empírica observacional executa o instrumento no contexto
 Abordagem & Pergunta prática que responde & Aplicação na pesquisa \\
 \midrule
 Design Science & O que precisamos construir para tornar a análise inspecionável? & Pipeline de qualificação, coleta, proveniência e revisão \\
-GQM & Quais medidas respondem ao problema investigado? & Duas QPs, contagens por etapa e estimativas por estado \\
-Estudo observacional & O que aconteceu ao aplicar o protocolo a dados reais? & Execução de outubro de 2026 sobre a população IPB \\
+GQM & Que medidas respondem às QPs? & Contagens e proporções por etapa \\
+Estudo empírico & O que ocorreu ao aplicar o protocolo? & Coleta IPB em outubro de 2026 \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaboração própria}
@@ -85,6 +85,8 @@ Pesquisas de privacidade já contam com ferramentas consolidadas. O OpenWPM inst
 A dificuldade investigada começa \emph{antes} da coleta: saber quais registros do diretório original representam sites, quantos são duplicados, quais não devem ser analisados e qual a razão documentada de cada falha. Ela continua \emph{depois}: diferenciar um sinal não encontrado em material efetivamente observado de um caso que não pôde ser analisado. Essas decisões importam mesmo quando a captura das páginas é realizada por ferramentas já existentes.
 
 O recorte deste artigo é, portanto, avaliar a \emph{cadeia da população até a interpretação} no caso IPB. O projeto mantém uma trilha de comparação controlada com WEC como investigação complementar, mas a adequação dessa comparação exige métricas equivalentes e auditoria própria. Não usamos essa atividade para atribuir superioridade ao Privacy Evidence nem para sustentar as conclusões de QP1 e QP2.
+
+Também existe uma linha de pesquisa sobre modelos de linguagem como anotadores de texto. Há resultados favoráveis à viabilidade dessa abordagem em algumas tarefas \cite{gilardi2023}, mas estudos de comparação mostram forte dependência do modelo, dos dados e do critério avaliado \cite{bavaresco2025}. A revisão humana \emph{assistida} não resolve automaticamente a questão: sugestões apresentadas antes do julgamento podem induzir ancoragem e alterar as respostas \cite{schroeder2025}. Por isso, a hipótese de uso de agentes para qualificar semanticamente evidências de privacidade requer condições separadas e um referencial humano cego às previsões. Os estudos citados motivam o protocolo; \textbf{não validam os agentes neste domínio}.
 
 \subsection{Da experiência de 2025 à necessidade de replicação}
 O levantamento manual de 2025 preservou números e disponibilizou seu código, o que já forneceu alguma transparência \cite{mattos2025,legado2025}. Sua fragilidade relativa não era a ausência total de instrumentos, mas a presença de critérios dispersos em verificações manuais e códigos de classificação específicos, sem uma trilha uniforme de estados intermediários. O novo estudo preserva o registro original e distingue regras de elegibilidade de falhas de aquisição, evitando tomar o conjunto final de sites como se fosse toda a população pretendida.
@@ -109,13 +111,13 @@ A sequência abaixo descreve o procedimento adotado pelo workflow e os critério
 
 \item \textbf{Normalização de endereços.} Cada valor informado como recurso digital foi submetido às regras versionadas de URL. Entradas vazias, textos sem endereço utilizável e outras declarações que não podiam ser representadas como URL HTTP/HTTPS permaneceram no resultado com um estado explícito: não foram silenciosamente removidas.
 
-\item \textbf{Classificação e elegibilidade.} Recursos normalizados foram classificados pelo seu tipo. Perfis em redes sociais e outros tipos incompatíveis com o protocolo de medição de websites institucionais foram registrados como exclusões metodológicas, distintas de falhas técnicas de acesso.
+\item \textbf{Classificação e elegibilidade.} Recursos normalizados foram classificados por regras versionadas de domínio e tipo de URL (página institucional, rede social, agregador e hospedagem por terceiros, entre outras categorias). Essa \emph{qualificação estrutural} não utilizou modelos de linguagem. Recursos fora do escopo foram registrados como exclusões metodológicas, distintas de falhas técnicas de acesso.
 
 \item \textbf{Deduplicação.} Referências elegíveis que conduziam à mesma unidade canônica foram associadas a um identificador comum. Assim, dois cadastros apontando para um único endereço não inflaram artificialmente a quantidade de sites independentes.
 
 \item \textbf{Aquisição controlada.} Para unidades elegíveis, a coleta tentou primeiro obter documentos via HTTP, com escalonamento para navegador quando previsto pelo pipeline. Restrições de orçamento, DNS, TLS, códigos HTTP, desafios antibot e timeouts foram registradas como resultados de execução. Uma falha em obter conteúdo não foi convertida automaticamente em ausência de política de privacidade.
 
-\item \textbf{Extração de evidências e exportação.} Documentos obtidos foram associados a sua origem e avaliados pelos detectores do projeto. O exportador reuniu estados, contagens e dados derivados em arquivos estruturados, permitindo reconstruir a passagem do registro original à evidência analisada. Essa extração é automatizada; ela não substitui a futura revisão independente por pessoas.
+\item \textbf{Extração de evidências e exportação.} Documentos obtidos foram associados a sua origem e examinados por detectores automatizados de sinais de privacidade. O exportador reuniu estados, contagens e dados derivados em arquivos estruturados. Os resultados dos detectores \textbf{não são rótulos de agentes generativos nem referência humana}; a qualificação semântica por IA é um experimento posterior, separado desta execução.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -123,7 +125,7 @@ A sequência abaixo descreve o procedimento adotado pelo workflow e os critério
 \caption{Resultado de cada transformação da população de 2026}
 \label{tab:etapas}
 \small
-\begin{tabularx}{\linewidth}{@{}p{2.8cm}rX@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}rX@{}}
 \toprule
 Etapa & Registros & Critério de saída da etapa \\
 \midrule
@@ -154,7 +156,7 @@ Em vez de classificar uma igreja inteira como adequada ou inadequada à LGPD, o 
 
 Os detectores distinguem \emph{presente} (sinal identificado no material), \emph{ausente} (sinal não identificado em conteúdo efetivamente examinado sob o protocolo), \emph{desconhecido} (material ambíguo ou insuficiente) e \emph{indisponível} (material necessário não obtido). Estados inválidos, excluídos ou não aplicáveis também são preservados quando pertinente. Essa separação impede o erro de dizer que a igreja não publicou uma política apenas porque o endereço não resolveu no DNS.
 
-Nesta análise, os indicadores são \emph{saídas da instrumentação automatizada}. A etapa de revisão independente que permitirá estimar erros dos detectores é distinta e não foi declarada concluída. As categorias ainda são úteis para descrever aquilo que o instrumento conseguiu identificar e quais hipóteses dependem de confirmação humana.
+Nesta análise, os indicadores são \emph{saídas de detectores automatizados sem participação de LLMs}. A etapa independente de qualificação semântica por agentes e revisão humana, necessária para estimar os erros dos classificadores, é distinta e não foi declarada concluída. As categorias ainda descrevem aquilo que o instrumento conseguiu identificar e indicam quais hipóteses dependem de confirmação humana.
 
 \subsection{Como as medidas respondem às perguntas}
 Para a \textbf{QP1}, mediram-se as quantidades de registros declarados, URLs normalizáveis, referências elegíveis, sites canônicos, sites mensuráveis e falhas por causa principal. A unidade muda ao longo do pipeline, e o relatório indica explicitamente o denominador. Por exemplo, a proporção de 205 sites mensuráveis é calculada sobre 566 \emph{sites canônicos}, e não sobre 2.993 \emph{registros de igrejas}.
@@ -175,12 +177,14 @@ Esse intervalo é um limite de identificação, não um intervalo de confiança 
 
 Há dois indicadores de cobertura com construções diferentes que precisam ser apresentados separadamente: \textbf{205} é o número de sites classificados como totalmente ou parcialmente mensuráveis no relatório de \emph{aquisição}; \textbf{264} é o número de unidades com estado \emph{resolvido para cada indicador} no relatório derivado de \emph{evidências}. Eles vêm de camadas e regras de agregação distintas. Não se presume que as 264 unidades correspondam aos 205 sites plenamente acessíveis, e uma comparação caso a caso entre as duas camadas seria necessária para explicar detalhadamente essa diferença. Por essa razão, nenhuma das duas contagens substitui a outra como denominador.
 
-\subsection{Preparação de revisão por pessoas e agentes de IA}
-O projeto implementa um fluxo posterior de revisão de evidências preservadas. Nele, um modelo de IA pode oferecer uma \emph{sugestão de classificação} (condição A0), enquanto pessoas podem revisar de maneira \emph{independente e sem conhecer as previsões do detector} (condição H0). Há também a possibilidade de estudar revisão humana assistida por sugestões (HA); são condições diferentes e seus resultados não podem ser misturados.
+\subsection{Qualificação semântica por IA e revisão humana: protocolo preparado}
+A qualificação de sites realizada na QP1 não se confunde com a \emph{qualificação semântica de evidências} prevista para a etapa seguinte. Nesta última, um agente de IA poderá receber um pacote minimizado de trechos de páginas já preservadas e o mesmo manual de codificação aplicado por pessoas. A tarefa é sugerir, para cada um dos cinco indicadores, o estado \emph{presente}, \emph{ausente}, \emph{desconhecido} ou \emph{indisponível}, acompanhando a sugestão de justificativa e indicação do trecho de evidência. A URL de origem identifica a proveniência, mas não autoriza o modelo a buscar novos dados na Web.
 
-Para facilitar a revisão H0, foi preparado um protocolo conversacional: o agente apresenta um caso por vez e registra, literalmente, o estado e a justificativa escolhidos pelo participante. O agente não escolhe a resposta, não consulta o site ao vivo e não cria justificativas em nome da pessoa. O desenho prevê dois revisores independentes, medida de concordância antes da conciliação e resolução documentada de divergências. O ensaio atualmente disponível utiliza casos \emph{sintéticos}, destinados a testar a interação, não a estabelecer uma referência humana para a população IPB.
+O protocolo distingue três condições. Em \textbf{A0}, o modelo produz o rótulo sem decisão humana, registrado como sugestão de IA. Em \textbf{H0}, a pessoa decide sem conhecer a saída do modelo ou do detector; se a interação for conversacional, a IA somente apresenta perguntas previamente definidas e transcreve a decisão e a justificativa explicitamente dadas pela pessoa. Em \textbf{HA}, o participante recebe uma sugestão e pode aceitá-la, corrigi-la ou rejeitá-la. A0 não é referência humana; HA não é independente de influência do modelo. Essas condições não podem ser agregadas como se fossem equivalentes.
 
-Assim, o resultado efetivo deste artigo é a \emph{população qualificada e o conjunto de evidências automatizadas com proveniência}; a revisão humana é a próxima etapa de validação do instrumento. Essa distinção é necessária para que a contribuição de engenharia já demonstrada não seja confundida com precisão de classificação ainda não medida.
+A comparação requer casos idênticos e previamente selecionados, manual de anotação congelado, identificação e versão dos modelos, versão e hash de prompts e pacotes, registro de abstenções e proveniência das respostas. Dois julgamentos humanos independentes devem permitir calcular concordância \emph{antes} da adjudicação de divergências; só então sugestões de IA e detectores poderão ser avaliadas frente à referência adjudicada. O desenho também prevê examinar possíveis efeitos de ancoragem em HA \cite{schroeder2025}. O uso de modelos externos exige autorização específica e minimização de dados, pois evidências brutas podem conter informações pessoais e conteúdo não confiável.
+
+\textbf{Situação nesta entrega:} o fluxo conversacional tem ensaio técnico com casos \emph{sintéticos}, mas o piloto oficial com revisores independentes, a avaliação real A0/HA e a amostra humana final ainda não foram executados. Portanto, nenhuma métrica de acurácia, custo, redução de esforço ou melhoria de qualidade atribuível a agentes de IA é apresentada como resultado. O resultado empírico desta versão permanece a \emph{população qualificada por regras e as evidências detectadas automaticamente com proveniência}.
 
 \subsection{Proveniência, reexecução e controles éticos}
 A análise de 2026 foi vinculada a um \emph{ResearchRun}, que associa conjunto de dados, versão do protocolo, revisão do código e artefatos derivados. O workflow público da coleta e seus resultados estão referenciados no repositório do projeto \cite{privacyevidence2026}. Os dados agregados utilizados nas tabelas foram congelados em arquivos JSON; os resultados de perda de mensuração foram reconstruídos a partir de um export histórico preservado, usando as regras posteriormente formalizadas no exportador. \textbf{A reconstrução não fez nova consulta aos sites.}
@@ -188,7 +192,7 @@ A análise de 2026 foi vinculada a um \emph{ResearchRun}, que associa conjunto d
 A integridade das contagens é verificada de forma automatizada contra os resultados versionados. O registro de hashes permite identificar se os arquivos analisados são os mesmos da execução documentada, enquanto as categorias de falha permitem explicar por que um recurso não foi medido. Não foram republicados, neste artigo, documentos brutos ou informações pessoais eventualmente obtidas de páginas de terceiros. Esses cuidados limitam exposição desnecessária e preservam a possibilidade de auditoria dos resultados agregados.
 
 \section{Resultados}
-\subsection{QP1: uma população qualificada, com cada exclusão identificável}
+\subsection{QP1: qualificação da população e exclusões}
 \label{sec:resultados-populacao}
 O pipeline processou os 2.993 registros do diretório. Destes, 2.335 não possuíam valor convertível em URL segundo as regras adotadas, restando 658 endereços normalizados. Entre esses, 69 foram excluídos da medição de sites por não se enquadrarem no protocolo; as 589 referências elegíveis foram reduzidas a 566 unidades canônicas após identificar 23 duplicatas. Ao final, 193 sites foram mensuráveis integralmente, 12 parcialmente e 361 não mensuráveis. A contabilidade concilia todos os registros de entrada.
 
@@ -292,7 +296,7 @@ Esse controle permite responder a perguntas que antes exigiriam refazer a inspe�
 
 A proximidade entre 219 endereços ativos em 2025 e 205 unidades mensuráveis em 2026 reforça que a nova triagem produziu um conjunto de trabalho plausível. A conclusão científica mais forte, entretanto, não é que a lista final seja idêntica; é que \emph{agora se consegue explicar e reexaminar o caminho que levou à lista}. Isso melhora a auditabilidade e prepara uma reprodução determinística dos agregados, enquanto a reprodução independente integral da coleta ainda requer execução externa.
 
-\subsection{Resultados positivos não anulam a importância dos desconhecidos}
+\subsection{Resultados positivos e casos desconhecidos}
 A QP2 não questiona se os 41 avisos de privacidade ou os 40 avisos de cookies encontrados são interessantes. Eles são resultados efetivos do instrumento e constituem casos candidatos a verificação. O que a QP2 demonstra é que não se pode transformar automaticamente a falta de resposta de outros sites em evidência negativa, sobretudo quando a aquisição enfrentou tantas falhas técnicas.
 
 O exemplo é expressivo: ao analisar somente os 264 resultados resolvidos, o indicador de aviso de privacidade é positivo em 15,53\% dos casos; ao atribuir negatividade aos 302 casos sem resposta, cai para 7,24\%. Nenhuma igreja alterou sua prática entre os dois cálculos: mudou apenas uma decisão analítica. Em uma pesquisa sobre presença digital ou privacidade, essa decisão poderia conduzir a diagnósticos exageradamente pessimistas e a comparações injustas.
@@ -304,7 +308,7 @@ O sistema mede a \emph{observabilidade de evidências públicas sob um protocolo
 
 O sistema não substitui uma auditoria jurídica da organização. Por exemplo, encontrar um aviso de cookies não verifica se a base legal é adequada; localizar um endereço de contato não garante que ele funcione; deixar de localizar uma política não prova que a instituição a omitiu em todos os canais. Esses limites são parte da definição do objeto, não defeitos que eliminam a utilidade dos dados.
 
-Da mesma forma, \emph{software que gera rótulos} e \emph{pesquisa que valida esses rótulos} são etapas diferentes. O primeiro resultado já está documentado. A próxima avaliação deverá colocar sugestões de diferentes agentes lado a lado com decisões humanas independentes, quantificar discordâncias e registrar uma referência adjudicada. Só então será adequado afirmar valores de precisão ou revocação dos detectores.
+Da mesma forma, \emph{software que gera sinais automaticamente}, \emph{agentes que sugerem interpretações semânticas} e \emph{pesquisa que valida ambas as saídas} são etapas diferentes. Somente a primeira produziu os números deste artigo. A próxima avaliação deverá comparar diferentes modelos e detectores com decisões humanas independentes, calcular discordâncias e registrar uma referência adjudicada, controlando a influência de sugestões sobre revisores. Só então será adequado afirmar precisão, revocação ou ganho de eficiência de IA neste contexto.
 
 \section{Ameaças à validade e controles adotados}
 Uma pesquisa sobre páginas públicas enfrenta limites de coleta e interpretação. Em vez de tratar esses limites como negação dos resultados, indicamos o que foi controlado e onde novas evidências serão necessárias.
@@ -318,11 +322,11 @@ Uma pesquisa sobre páginas públicas enfrenta limites de coleta e interpretaç�
 \toprule
 Aspecto & Risco de interpretação & Controle adotado \\
 \midrule
-Fonte de dados & O cadastro pode ter URLs ausentes ou desatualizadas. & Preservação do quadro original e reporte de registros não normalizáveis. \\
-Acesso técnico & Falha de DNS ou bloqueio podem parecer ausência de site. & Registro separado de motivos de falha e de exclusões metodológicas. \\
-Classificação & Um detector pode deixar de reconhecer um aviso ou produzir falso positivo. & Resultados rotulados como automatizados; protocolo de revisão humana independente preparado. \\
-Comparação temporal & Cadastro e critérios diferem entre 2025 e 2026. & Totais históricos preservados e comparação descrita como aproximada, não pareada. \\
-Interpretação & Um sinal na página pode ser confundido com conformidade legal. & Objeto limitado à evidência observável; conclusões jurídicas não inferidas. \\
+Fonte de dados & O cadastro pode conter URLs ausentes ou antigas. & Preservação dos registros e motivos da perda. \\
+Acesso técnico & Falhas de acesso não provam ausência do site. & Separar falhas de exclusões. \\
+Classificação & Detectores podem omitir avisos ou gerar falsos positivos. & Rótulos automáticos; revisão humana. \\
+Comparação temporal & Cadastros e critérios variam entre 2025 e 2026. & Comparação não pareada. \\
+Interpretação & Sinais públicos não provam adequação legal. & Conclusões apenas sobre o conteúdo visto. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaboração própria}
@@ -342,7 +346,7 @@ A pesquisa partiu de uma dificuldade observada em 2025: era possível localizar 
 
 A nova execução também produziu evidências efetivas: \textbf{41 sinais positivos de aviso de privacidade}, \textbf{40 de cookies} e outros indícios ligados à legislação, a contatos e a direitos dos titulares. Os sinais formam um conjunto de casos para análise posterior, agora acompanhado de proveniência e de critérios explícitos de inclusão e exclusão. Portanto, não se conclui que a pesquisa foi inútil porque alguns sites falharam: \emph{a capacidade de identificar os casos examináveis e explicar os não examináveis é parte importante do resultado}.
 
-A segunda contribuição é quantificável. Para os cinco indicadores, transformar 302 casos não resolvidos em negativos reduziu as proporções em \textbf{53,36\%} em relação ao cálculo somente sobre casos resolvidos. Assim, a pesquisa demonstrou que a forma de tratar sites indisponíveis pode modificar substancialmente a interpretação de um estudo empírico. A etapa seguinte será validar as classificações com revisores humanos independentes e comparar, sob condições claramente separadas, suas decisões com sugestões de diferentes agentes de IA.
+A segunda contribuição é quantificável. Para os cinco indicadores, transformar 302 casos não resolvidos em negativos reduziu as proporções em \textbf{53,36\%} em relação ao cálculo somente sobre casos resolvidos. Assim, a pesquisa demonstrou que a forma de tratar sites indisponíveis pode modificar substancialmente a interpretação de um estudo empírico. A etapa seguinte será validar as classificações com revisores humanos independentes e comparar, sob condições H0, A0 e HA previamente definidas, suas decisões com sugestões semânticas de agentes de IA. A capacidade de tais agentes melhorar a qualificação permanece uma hipótese experimental, não uma conclusão desta execução.
 
 Em síntese, o resultado consolidado não é uma certificação de conformidade das igrejas nem a demonstração de que um detector substitui pessoas. É a construção e a avaliação inicial de \textbf{um processo de pesquisa mais transparente, auditável e potencialmente reproduzível}, com uma população qualificada, resultados quantitativos verificáveis e critérios claros para sua validação subsequente.
 
