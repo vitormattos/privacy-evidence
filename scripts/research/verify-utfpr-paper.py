@@ -97,6 +97,17 @@ def main() -> None:
 
     article = (ROOT / "paper" / "utfpr" / "article.tex").read_text(encoding="utf-8")
     assert r"\bibliography{references}" in article
+    # The software artifact must be directly accessible at its first appearances
+    # and formally cited; the bibliography entry supplies authorship and access date.
+    repository = "https://github.com/vitormattos/privacy-evidence"
+    assert article.count(r"\href{" + repository + "}{Privacy Evidence}") >= 2
+    assert (
+        r"\href{" + repository + r"}{\emph{Privacy Evidence}} \cite{privacyevidence2026}"
+        in article
+    )
+    bibliography = (ROOT / "paper" / "utfpr" / "references.bib").read_text(encoding="utf-8")
+    assert "@misc{privacyevidence2026," in bibliography
+    assert "url         = {" + repository + "}" in bibliography
     assert r"\section{Método}" in article
     assert r"\section{Ameaças à validade e controles adotados}" in article
     for fragment in ["2.993", "566", "36,22", "53,36", "46,64", "0,7373", "2.935", "219", "2025", "5 de outubro de 2026", "41", "40", "302", "264"]:
