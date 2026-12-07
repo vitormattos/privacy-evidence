@@ -108,9 +108,11 @@ def main() -> None:
     bibliography = (ROOT / "paper" / "utfpr" / "references.bib").read_text(encoding="utf-8")
     assert "@misc{privacyevidence2026," in bibliography
     assert "url         = {" + repository + "}" in bibliography
+    assert r"Do levantamento manual à medição auditável" in article
+    assert r"Do levantamento manual à medição auditável" in (ROOT / "README.md").read_text(encoding="utf-8")
     # The first paper's quantitative findings must not be attributed to AI agents.
     for fragment in (
-        "não modelos generativos",
+        "não utilizaram modelos generativos",
         "qualificação semântica",
         "Dois julgamentos humanos independentes",
         "nenhuma métrica de acurácia",

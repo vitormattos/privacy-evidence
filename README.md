@@ -5,7 +5,7 @@
 
 **Open-source research software for auditable measurement of publicly observable privacy evidence on websites.**
 
-**Academic article (Portuguese, UTFPR, 2026):** [*Da amostra manual à medição auditável: qualificação de sites e evidências de privacidade em igrejas da IPB* — PDF](https://vitormattos.github.io/privacy-evidence/utfpr/article.pdf) · [LaTeX source](paper/utfpr/article.tex) · [BibTeX references](paper/utfpr/references.bib)
+**Academic article (Portuguese, UTFPR, 2026):** [*Do levantamento manual à medição auditável: qualificação de sites e evidências de privacidade em igrejas da IPB* — PDF](https://vitormattos.github.io/privacy-evidence/utfpr/article.pdf) · [LaTeX source](paper/utfpr/article.tex) · [BibTeX references](paper/utfpr/references.bib)
 
 Canonical PDF address (without tracking parameters):
 
