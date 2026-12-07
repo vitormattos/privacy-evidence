@@ -16,6 +16,7 @@ pdf: verify
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build article.tex
 	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-bibliography.py --compiled
 	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-links.py --pdf
+	cd ../.. && $(PYTHON) scripts/research/verify-utfpr-typesetting.py
 
 clean:
 	$(LATEXMK) -C -output-directory=build article.tex
