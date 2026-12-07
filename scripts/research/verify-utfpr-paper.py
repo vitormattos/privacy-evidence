@@ -70,6 +70,22 @@ def main() -> None:
         close(row["provenanceLowerBound"], p / 566, name + " lower")
         close(row["provenanceUpperBound"], (p + u) / 566, name + " upper")
         close(row["relativeNaiveVsCompleteCase"], -302 / 566, name + " relative")
+    # The 2025 comparison must remain grounded in the immutable published
+    # appendix documented by the repository, not in inferred longitudinal trends.
+    legacy = (ROOT / "docs" / "research" / "legacy-2025-ipb.md").read_text(encoding="utf-8")
+    for marker in (
+        "2,935 IPB churches analyzed",
+        "640 churches with a site/address informed",
+        "532 addresses after excluding social networks",
+        "219 valid/active addresses showing content",
+        "15 with privacy policy",
+        "16 with cookie notice",
+    ):
+        assert marker in legacy, f"historical baseline changed: {marker}"
+    assert 2993 - 2935 == 58
+    assert 658 - 640 == 18
+    assert 566 - 532 == 34
+    assert abs(s["observedUnits"] - 219) == 14
     assert sel["population"]["canonicalUnits"] == 566
     assert sel["population"]["measurable"] == 205
     rows = {x["category"]: x for x in sel["predictors"]}
@@ -82,8 +98,8 @@ def main() -> None:
     article = (ROOT / "paper" / "utfpr" / "article.tex").read_text(encoding="utf-8")
     assert r"\bibliography{references}" in article
     assert r"\section{Método}" in article
-    assert r"\section{Ameaças à validade}" in article
-    for fragment in ["2.993", "566", "36,22", "53,36", "46,64", "0,7373"]:
+    assert r"\section{Ameaças à validade e controles adotados}" in article
+    for fragment in ["2.993", "566", "36,22", "53,36", "46,64", "0,7373", "2.935", "219", "2025", "5 de outubro de 2026", "41", "40", "302", "264"]:
         assert fragment in article, f"paper missing {fragment}"
     print("PASS: 2,993 declared; 566 canonical; 205 measurable; 5 signals; frozen RQ1/RQ2 arithmetic and provenance.")
 

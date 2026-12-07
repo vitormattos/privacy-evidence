@@ -41,7 +41,7 @@ def require(condition: bool, explanation: str) -> None:
 
 def keys_from_tex(tex: str) -> set[str]:
     citations = re.findall(
-        r"\\cite(?:p|t|author|year|yearpar)?(?:\[[^\]]*\])*\{([^{}]+)\}",
+        r"\\cite(?:online|p|t|author|year|yearpar)?(?:\[[^\]]*\])*\{([^{}]+)\}",
         tex,
     )
     result: set[str] = set()
@@ -77,7 +77,7 @@ def main() -> None:
     )
     require(REQUIRED_COURSE.issubset(cited_keys), "Tarefa-1 required bibliographic literature missing")
     require(r"\bibliography{references}" in tex, "Manuscript not linked to references.bib")
-    require(r"\bibliographystyle{plainnat}" in tex, "Unexpected BibTeX bibliography style")
+    require(r"\usepackage[alf,abnt-emphasize=bf]{abntex2cite}" in tex, "Missing abntex2cite ABNT citation setup")
     require(r"\begin{thebibliography}" not in tex, "Do not embed bibliography manually")
     require(r"\bibitem" not in tex, "Do not embed bibliography entries manually")
     require(r"\nocite{*}" not in tex, "Do not indiscriminately list uncited references")
@@ -91,7 +91,12 @@ def main() -> None:
         blg = BLG.read_text(encoding="utf-8")
         bibitem_keys = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", bbl))
         require(bibitem_keys == cited_keys, f"BibTeX output disagrees with manuscript: {bibitem_keys ^ cited_keys}")
-        require(r"\bibdata{references}" in aux, "Generated .aux does not use references.bib")
+        require(r"\bibstyle{abntex2-alf}" in aux, "Generated .aux does not use ABNT citation style")
+        require(
+            r"\bibdata{abntex2-options,references}" in aux
+            or r"\bibdata{references,abntex2-options}" in aux,
+            "Generated .aux does not use references.bib and abntex2-options",
+        )
         require(not re.search(r"(?m)^Warning--", blg), "BibTeX warnings in build/article.blg")
         require(r"\begin{thebibliography}" in bbl, "Generated BibTeX bibliography is empty")
 
