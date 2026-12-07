@@ -22,6 +22,9 @@ Resultado local opcional: paper/utfpr/build/article.pdf. O PDF não é versionad
 Verifique os resultados:
 
     python3 scripts/research/verify-utfpr-paper.py
+    python3 scripts/research/verify-utfpr-links.py --pdf
+
+Os URLs do artigo e da bibliografia não contêm parâmetros UTM. A verificação verifica tanto os arquivos fonte quanto os hiperlinks embutidos no PDF gerado. A CI e a publicação no Pages falham caso sejam encontrados parâmetros de rastreamento como utm_source, utm_medium ou utm_campaign.
 
 O preparo do TeX na CI usa scripts/ci/setup-utfpr-latex.sh: instala apenas as ferramentas basicas e extrai os arquivos de idioma e ABNT em diretorio temporario do runner, evitando a reconfiguracao de todas as fontes da distribuicao. O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
 
