@@ -11,7 +11,7 @@ Usa uma adaptação editorial não oficial de [exemplo de artigo UTFPR](https://
 
 ## Compilação
 
-Requisitos: TeX Live (pdflatex, latexmk, bibtex), pacotes lmodern, microtype, geometry, setspace, booktabs, tabularx, amsmath, natbib, hyperref; Python 3.
+Requisitos: TeX Live (pdflatex, latexmk, bibtex), pacotes lmodern, microtype, geometry, setspace, booktabs, tabularx, amsmath, hyperref, babel Português e abntex2cite (texlive-lang-portuguese, texlive-publishers); Python 3.
 
 Da raiz do projeto:
 
@@ -23,13 +23,17 @@ Verifique os resultados:
 
     python3 scripts/research/verify-utfpr-paper.py
 
-O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
+O preparo do TeX na CI usa scripts/ci/setup-utfpr-latex.sh: instala apenas as ferramentas basicas e extrai os arquivos de idioma e ABNT em diretorio temporario do runner, evitando a reconfiguracao de todas as fontes da distribuicao. O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
 
-## Bibliografia BibTeX
+## Bibliografia com estilo ABNT
 
-As referencias bibliograficas tem uma unica origem versionada: paper/utfpr/references.bib. O artigo usa comandos de citacao BibTeX (citep via natbib, bibliographystyle plainnat e bibliography references). O arquivo build/article.bbl e gerado automaticamente pelo latexmk no GitHub Actions e nunca entra no Git.
+As 18 referencias sao mantidas exclusivamente em paper/utfpr/references.bib; as citacoes usam cite e citeonline do pacote abntex2cite, com o estilo abntex2-alf. E a mesma ferramenta utilizada no trabalho academico do Seminario Simonton de 2025. O BibTeX gera o arquivo .bbl na CI, e o validador scripts/research/verify-utfpr-bibliography.py confere as chaves e a compilacao. A formatacao segue a convencao do abntex2cite da monografia, embora essa ferramenta nao garanta integralmente a edicao mais recente das normas ABNT.
 
-O validador scripts/research/verify-utfpr-bibliography.py confere as chaves citadas contra as referencias, exige os autores metodologicos da Tarefa 1 e, apos a compilacao, confere cada bibitem gerado pelo BibTeX. A integracao falha caso uma referencia fique sem citacao ou uma citacao fique sem entrada bibliografica.
+## Origem empirica e comparabilidade
+
+O estudo de 2025 foi concluido em 20 de junho de 2025 e publicado na monografia A comunhao dos santos frente aos dilemas da etica digital (https://github.com/vitormattos/monografia-teologia). O instrumento atual processou uma nova coleta do diretorio publico relacionado ao Anuario IPB, obtido via iCalvinus em 5 de outubro de 2026. O quadro amostral e os criterios de sites ativos ou mensuraveis diferem entre as duas observacoes; 219 e 205 sao quantitativos proximos, nao uma concordancia caso a caso.
+
+A avaliacao humana H0/A0/HA e um protocolo de pesquisa preparado e ainda nao executado com os requisitos de validacao independente. O artigo descreve resultados de extracao e deteccao automatizada e separa-os das futuras decisoes humanas.
 
 ## Fontes
 
