@@ -24,4 +24,12 @@ final class FilesystemDocumentStoreTest extends TestCase
         @unlink($path);
         @rmdir($dir);
     }
+    public function testRejectsRemoteStreamWrappersEvenWithValidDigest(): void
+    {
+        $store = new FilesystemDocumentStore('file:///tmp');
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $store->get(str_repeat('a', 64));
+    }
 }

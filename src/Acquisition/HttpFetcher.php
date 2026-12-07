@@ -94,6 +94,9 @@ final class HttpFetcher
             );
         }
 
+        // Production default is NoPrivateNetworkHttpClient, which verifies public DNS/IP targets.
+        // Injected clients are trusted test doubles; do not weaken the runtime network guard.
+        /** @psalm-suppress TaintedInput */
         $response = $this->client->request('GET', $probe->finalUrl, [
             'max_redirects' => 0,
             'headers' => [

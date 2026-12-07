@@ -43,6 +43,7 @@ final readonly class ClaudinhaCorpusLoader
             throw new \InvalidArgumentException('Claudinha source CSV does not exist.');
         }
 
+        /** @psalm-suppress WeakHash Legacy dataset MD5 identity must match its published corpus; SHA-256 is recorded separately. */
         $actualMd5 = md5_file($sourcePath);
         if (!is_string($actualMd5) || !hash_equals($this->expectedMd5, $actualMd5)) {
             throw new \RuntimeException('Claudinha source checksum mismatch.');

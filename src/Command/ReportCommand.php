@@ -29,6 +29,7 @@ final class ReportCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $value = $input->getArgument('run-id');
+        /** @var mixed $value Symfony InputInterface returns mixed at runtime. */
         if (!is_string($value) || $value === '') {
             return Command::INVALID;
         }

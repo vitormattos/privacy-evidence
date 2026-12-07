@@ -28,7 +28,9 @@ final class ReviewExportCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $runId = $input->getArgument('run-id');
+        /** @var mixed $runId Symfony InputInterface returns mixed at runtime. */
         $path = $input->getArgument('output');
+        /** @var mixed $path Symfony InputInterface returns mixed at runtime. */
 
         if (!is_string($runId) || $runId === '' || !is_string($path) || $path === '') {
             return Command::INVALID;

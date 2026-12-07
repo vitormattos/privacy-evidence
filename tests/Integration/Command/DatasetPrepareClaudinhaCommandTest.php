@@ -34,6 +34,7 @@ final class DatasetPrepareClaudinhaCommandTest extends TestCase
         file_put_contents($source, $csv);
 
         $tester = new CommandTester(new DatasetPrepareClaudinhaCommand(
+            /** @psalm-suppress WeakHash Legacy dataset MD5 identity must match its published corpus; SHA-256 is recorded separately. */
             new ClaudinhaCorpusLoader(md5($csv)),
         ));
 

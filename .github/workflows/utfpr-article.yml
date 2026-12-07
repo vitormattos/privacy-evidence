@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Vitor Mattos
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: UTFPR article PDF
+
+on:
+  pull_request:
+    paths:
+      - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
+      - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-links.py'
+      - 'scripts/research/verify-utfpr-bibliography.py'
+      - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
+      - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
+      - 'docs/research/results/ipb-2026-10-05-selective-measurability.json'
+      - '.github/workflows/utfpr-article.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
+      - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-links.py'
+      - 'scripts/research/verify-utfpr-bibliography.py'
+      - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
+      - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
+      - 'docs/research/results/ipb-2026-10-05-selective-measurability.json'
+      - '.github/workflows/utfpr-article.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install minimal LaTeX and unpack ABNT resources
+        run: bash scripts/ci/setup-utfpr-latex.sh
+      - name: Assert PDF is generated only by CI
+        run: |
+          if git ls-files --error-unmatch paper/utfpr/article.pdf >/dev/null 2>&1; then
+            echo "::error::The compiled article.pdf must not be tracked by Git"
+            exit 1
+          fi
+      - name: Verify frozen aggregates
+        run: python3 scripts/research/verify-utfpr-paper.py
+      - name: Build article
+        run: make -C paper/utfpr pdf
+      - name: Verify PDF
+        run: |
+          test -s paper/utfpr/build/article.pdf
+          pdfinfo paper/utfpr/build/article.pdf | grep '^Pages:'
+          python3 scripts/research/verify-utfpr-links.py --pdf
+          pdftotext paper/utfpr/build/article.pdf - | grep -q '2.993'
+          pdftotext paper/utfpr/build/article.pdf - | grep -q '566'
+          if grep -E '(^|[^A-Za-z])(Undefined control sequence|LaTeX Error|Citation.*undefined)' paper/utfpr/build/article.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: privacy-evidence-utfpr-article
+          path: paper/utfpr/build/article.pdf
+          if-no-files-found: error
+          retention-days: 90

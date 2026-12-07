@@ -44,7 +44,9 @@ final class WorkerCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $runId = $input->getArgument('run-id');
+        /** @var mixed $runId Symfony InputInterface returns mixed at runtime. */
         $stage = $input->getArgument('stage');
+        /** @var mixed $stage Symfony InputInterface returns mixed at runtime. */
         if (!is_string($runId) || $runId === '' || !is_string($stage)) {
             return Command::INVALID;
         }

@@ -29,7 +29,9 @@ final class DatasetPrepareClaudinhaCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $source = $input->getArgument('source');
+        /** @var mixed $source Symfony InputInterface returns mixed at runtime. */
         $outputDirectory = $input->getArgument('output-directory');
+        /** @var mixed $outputDirectory Symfony InputInterface returns mixed at runtime. */
 
         if (
             !is_string($source) || trim($source) === ''

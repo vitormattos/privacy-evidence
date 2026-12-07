@@ -44,6 +44,7 @@ final readonly class ReviewMaterial
                 $documents[$documentHash] = $document;
             }
         }
+        /** @var array<string, array{title:string,text:string}> $material */
         $material = [];
         $cases = [];
         $store = new FilesystemDocumentStore($this->artifactDirectory);
@@ -78,7 +79,7 @@ final readonly class ReviewMaterial
                     $body = $store->get($hash);
                     if ($body === null) {
                         $reason = 'missing_artifact';
-                    } elseif (hash('sha256', $body) !== $hash) {
+                    } elseif (!hash_equals($hash, hash('sha256', $body))) {
                         $reason = 'hash_mismatch';
                     } elseif (!in_array($document['mediaType'] ?? null, ['text/html', 'application/xhtml+xml', 'text/plain'], true)) {
                         $reason = 'unsupported_media';

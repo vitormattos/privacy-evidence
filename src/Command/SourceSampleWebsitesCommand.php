@@ -32,12 +32,17 @@ final class SourceSampleWebsitesCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $dataset = $input->getArgument('dataset');
+        /** @var mixed $dataset Symfony InputInterface returns mixed at runtime. */
         $target = $input->getArgument('output');
+        /** @var mixed $target Symfony InputInterface returns mixed at runtime. */
         /** @psalm-suppress MixedAssignment Symfony InputInterface returns mixed by contract. */
         $limitValue = $input->getOption('limit');
         /** @psalm-suppress MixedAssignment Symfony InputInterface returns mixed by contract. */
         $seed = $input->getOption('seed');
+        /** @var mixed $seed Symfony InputInterface returns mixed at runtime. */
 
+        /** @var mixed $dataset Symfony Console InputInterface returns mixed at runtime. */
+        /** @var mixed $target Symfony Console InputInterface returns mixed at runtime. */
         if (!is_string($dataset) || $dataset === '' || !is_string($target) || $target === '') {
             return Command::INVALID;
         }

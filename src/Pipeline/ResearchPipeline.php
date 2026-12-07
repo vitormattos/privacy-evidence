@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PrivacyEvidence\Pipeline;
 
+use PrivacyEvidence\Support\BoundedDelay;
 use PrivacyEvidence\Acquisition\AcquisitionException;
 use PrivacyEvidence\Acquisition\DocumentStore;
 use PrivacyEvidence\Acquisition\FetchedDocument;
@@ -197,7 +198,7 @@ final readonly class ResearchPipeline
                 $counts = $this->jobs->stageCounts($runId, $stage);
                 if (($counts['pending'] ?? 0) > 0 && $idleRounds < 120) {
                     $idleRounds++;
-                    usleep(max($this->config->minHostDelayMs, 25) * 1000);
+                    usleep(BoundedDelay::microseconds($this->config->minHostDelayMs, 25));
                     continue;
                 }
 

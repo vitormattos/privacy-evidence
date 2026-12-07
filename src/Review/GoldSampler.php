@@ -38,6 +38,8 @@ final class GoldSampler
             usort(
                 $items,
                 static fn (PrivacyEvidence $a, PrivacyEvidence $b): int =>
+                    // Deterministic sort keys are public, not authentication tokens.
+                    /** @psalm-suppress TaintedInput */
                     strcmp(
                         hash('sha256', $seed . '|' . $a->id()),
                         hash('sha256', $seed . '|' . $b->id()),
