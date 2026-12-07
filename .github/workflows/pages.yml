@@ -7,6 +7,7 @@ on:
     paths:
       - 'site/**'
       - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
@@ -18,6 +19,7 @@ on:
     paths:
       - 'site/**'
       - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
@@ -52,13 +54,9 @@ jobs:
           name: reviewer-pages-screenshots
           path: /tmp/reviewer-pages-screenshots
           if-no-files-found: error
-      - name: Install LaTeX dependencies for publication
+      - name: Install minimal LaTeX and unpack ABNT resources for Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            latexmk texlive-latex-base texlive-latex-recommended \
-            lmodern texlive-publishers texlive-lang-portuguese poppler-utils
+        run: bash scripts/ci/setup-utfpr-latex.sh
       - name: Build UTFPR PDF for Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash

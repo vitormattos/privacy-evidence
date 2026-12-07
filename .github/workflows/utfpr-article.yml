@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
@@ -16,6 +17,7 @@ on:
     branches: [main]
     paths:
       - 'paper/utfpr/**'
+      - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
@@ -33,12 +35,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install TeX dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            latexmk texlive-latex-base texlive-latex-recommended \
-            lmodern texlive-publishers texlive-lang-portuguese poppler-utils
+      - name: Install minimal LaTeX and unpack ABNT resources
+        run: bash scripts/ci/setup-utfpr-latex.sh
       - name: Assert PDF is generated only by CI
         run: |
           if git ls-files --error-unmatch paper/utfpr/article.pdf >/dev/null 2>&1; then

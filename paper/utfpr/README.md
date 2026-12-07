@@ -23,7 +23,7 @@ Verifique os resultados:
 
     python3 scripts/research/verify-utfpr-paper.py
 
-O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
+O preparo do TeX na CI usa scripts/ci/setup-utfpr-latex.sh: instala apenas as ferramentas basicas e extrai os arquivos de idioma e ABNT em diretorio temporario do runner, evitando a reconfiguracao de todas as fontes da distribuicao. O workflow UTFPR article PDF valida as contagens, compila e entrega o PDF como artefato baixável no GitHub Actions. O workflow Publish reviewer forms também compila o PDF no runner e o publica no GitHub Pages. Nenhum PDF compilado integra os commits.
 
 ## Bibliografia com estilo ABNT
 
