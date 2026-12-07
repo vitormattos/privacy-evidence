@@ -130,7 +130,8 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, firefox]
-    runs-on: ubuntu-latest
+    # Playwright ships browser builds for 24.04; avoid the rolling runner OS.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -141,7 +142,9 @@ jobs:
       - run: npm ci --prefix browser
       - name: Install Playwright browser
         timeout-minutes: 15
-        run: npx --prefix browser playwright install --with-deps ${{ matrix.browser }}
+        # GitHub-hosted Ubuntu 24.04 already supplies the required system libraries.
+        # --with-deps triggers apt font package downloads that can hang or fail.
+        run: npx --prefix browser playwright install ${{ matrix.browser }}
       - run: node --test tests/Browser/reviewer.test.mjs
         env:
           REVIEW_SCREENSHOT_DIR: /tmp/reviewer-screenshots
