@@ -34,8 +34,11 @@ final class ReviewEvaluateCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $runId = $input->getArgument('run-id');
+        /** @var mixed $runId Symfony InputInterface returns mixed at runtime. */
         $reviewerId = $input->getArgument('reviewer-id');
+        /** @var mixed $reviewerId Symfony InputInterface returns mixed at runtime. */
         $goldVersion = $input->getArgument('gold-version');
+        /** @var mixed $goldVersion Symfony InputInterface returns mixed at runtime. */
 
         if (
             !is_string($runId) || $runId === ''

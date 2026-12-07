@@ -6,6 +6,7 @@
     "require": {
         "ext-ctype": "*",
         "ext-dom": "*",
+        "ext-filter": "*",
         "ext-json": "*",
         "ext-libxml": "*",
         "ext-mbstring": "*",
@@ -30,7 +31,7 @@
         "phpstan/phpstan": "^2.2.14",
         "phpunit/phpunit": "^13.3.6",
         "squizlabs/php_codesniffer": "^4.0.4",
-        "vimeo/psalm": "^6.17"
+        "vimeo/psalm": "^7.23"
     },
     "autoload": {
         "psr-4": {

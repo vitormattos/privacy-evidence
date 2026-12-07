@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PrivacyEvidence\Command;
 
 use PrivacyEvidence\Runtime\RuntimeFactory;
+use PrivacyEvidence\Support\BoundedDelay;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -41,7 +42,9 @@ final class WorkerPoolCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $runId = $input->getArgument('run-id');
+        /** @var mixed $runId Symfony InputInterface returns mixed at runtime. */
         $stage = $input->getArgument('stage');
+        /** @var mixed $stage Symfony InputInterface returns mixed at runtime. */
         if (!is_string($runId) || $runId === '' || !is_string($stage)) {
             return Command::INVALID;
         }
@@ -169,7 +172,7 @@ final class WorkerPoolCommand extends Command
                     return Command::FAILURE;
                 }
 
-                usleep(max($delay, 100) * 1000);
+                usleep(BoundedDelay::microseconds($delay, 100));
                 continue;
             }
 
@@ -179,7 +182,7 @@ final class WorkerPoolCommand extends Command
                 throw new \RuntimeException('Worker pool exceeded safety wave limit.');
             }
 
-            usleep(max($delay, 25) * 1000);
+            usleep(BoundedDelay::microseconds($delay, 25));
         }
 
         $output->writeln(sprintf('%s pool completed with %d worker waves.', $stage, $waves));

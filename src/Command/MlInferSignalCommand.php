@@ -33,6 +33,7 @@ final class MlInferSignalCommand extends Command
             $artifact = $this->requiredString($input, 'artifact');
             $text = $this->requiredString($input, 'text');
             $threshold = $input->getOption('threshold');
+            /** @var mixed $threshold Symfony InputInterface returns mixed at runtime. */
 
             if (!is_string($threshold) || !is_numeric($threshold)) {
                 throw new \InvalidArgumentException('Threshold must be numeric.');

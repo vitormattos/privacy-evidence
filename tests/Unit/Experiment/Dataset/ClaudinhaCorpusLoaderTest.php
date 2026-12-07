@@ -23,6 +23,7 @@ final class ClaudinhaCorpusLoaderTest extends TestCase
         file_put_contents($source, $csv);
 
         try {
+            /** @psalm-suppress WeakHash Legacy dataset MD5 identity must match its published corpus; SHA-256 is recorded separately. */
             $manifest = (new ClaudinhaCorpusLoader(md5($csv)))->prepare($source, $output);
 
             self::assertSame(2, $manifest['records']);

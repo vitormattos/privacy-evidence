@@ -33,7 +33,9 @@ final class ReviewImportCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $path = $input->getArgument('package');
+        /** @var mixed $path Symfony InputInterface returns mixed at runtime. */
         $reviewerId = $input->getArgument('reviewer-id');
+        /** @var mixed $reviewerId Symfony InputInterface returns mixed at runtime. */
 
         if (!is_string($path) || $path === '' || !is_file($path)) {
             return Command::INVALID;

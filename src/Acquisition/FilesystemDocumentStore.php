@@ -36,8 +36,15 @@ final readonly class FilesystemDocumentStore implements DocumentStore
         return $contents === false ? null : $contents;
     }
 
+    /**
+     * The validated digest is the only filename component; directory is local.
+     * @psalm-taint-escape ssrf
+     */
     private function path(string $sha256): string
     {
+        if (preg_match('~^[a-z][a-z0-9+.-]*://~i', $this->directory) === 1) {
+            throw new \InvalidArgumentException('Artifact store must be a local directory.');
+        }
         if (!preg_match('/^[a-f0-9]{64}$/', $sha256)) {
             throw new \InvalidArgumentException('Invalid SHA-256.');
         }

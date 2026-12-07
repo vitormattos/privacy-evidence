@@ -32,7 +32,9 @@ final class ReviewHtmlCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $packagePath = $input->getArgument('package');
+        /** @var mixed $packagePath Symfony InputInterface returns mixed at runtime. */
         $outputPath = $input->getArgument('output');
+        /** @var mixed $outputPath Symfony InputInterface returns mixed at runtime. */
 
         if (!is_string($packagePath) || $packagePath === '') {
             $output->writeln('<error>Annotation package path is required.</error>');
@@ -57,7 +59,9 @@ final class ReviewHtmlCommand extends Command
         }
 
         $contextDirectory = $input->getOption('context-dir');
+        /** @var mixed $contextDirectory Symfony InputInterface returns mixed at runtime. */
         $artifactDirectory = $input->getOption('artifacts-dir');
+        /** @var mixed $artifactDirectory Symfony InputInterface returns mixed at runtime. */
         if ($contextDirectory !== null && !is_string($contextDirectory)) {
             return Command::INVALID;
         }

@@ -27,6 +27,7 @@ final class SourceStatsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $dataset = $input->getArgument('dataset');
+        /** @var mixed $dataset Symfony InputInterface returns mixed at runtime. */
         if (!is_string($dataset) || $dataset === '') {
             return Command::INVALID;
         }

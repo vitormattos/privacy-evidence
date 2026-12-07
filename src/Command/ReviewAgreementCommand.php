@@ -34,8 +34,11 @@ final class ReviewAgreementCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $runId = $input->getArgument('run-id');
+        /** @var mixed $runId Symfony InputInterface returns mixed at runtime. */
         $reviewerA = $input->getArgument('reviewer-a');
+        /** @var mixed $reviewerA Symfony InputInterface returns mixed at runtime. */
         $reviewerB = $input->getArgument('reviewer-b');
+        /** @var mixed $reviewerB Symfony InputInterface returns mixed at runtime. */
 
         if (
             !is_string($runId) || $runId === ''

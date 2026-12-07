@@ -28,6 +28,7 @@ final class SourceImportCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $argument = $input->getArgument('dataset');
+        /** @var mixed $argument Symfony InputInterface returns mixed at runtime. */
         if (!is_string($argument) || $argument === '') {
             $output->writeln('<error>Dataset path must be a non-empty string.</error>');
 

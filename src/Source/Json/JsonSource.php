@@ -54,6 +54,8 @@ final class JsonSource implements SourceAdapter
                 }
             }
 
+            // The loop above establishes required scalar keys for this record.
+            /** @var array{id:scalar,name:scalar,url:scalar,...<array-key,mixed>} $record */
             $id = (string) $record['id'];
             if ($id === '') {
                 throw new \InvalidArgumentException('JSON record id must not be empty.');

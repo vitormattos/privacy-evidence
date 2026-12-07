@@ -38,6 +38,7 @@ final class HacktoberfestDemoCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $artifact = $input->getArgument('artifact');
+        /** @var mixed $artifact Symfony InputInterface returns mixed at runtime. */
         if (!is_string($artifact) || trim($artifact) === '') {
             return Command::INVALID;
         }
