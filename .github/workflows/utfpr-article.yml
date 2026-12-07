@@ -8,6 +8,7 @@ on:
       - 'paper/utfpr/**'
       - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-links.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
       - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
@@ -19,6 +20,7 @@ on:
       - 'paper/utfpr/**'
       - 'scripts/ci/setup-utfpr-latex.sh'
       - 'scripts/research/verify-utfpr-paper.py'
+      - 'scripts/research/verify-utfpr-links.py'
       - 'scripts/research/verify-utfpr-bibliography.py'
       - 'docs/research/results/ipb-2026-10-05-attrition-summary.json'
       - 'docs/research/results/ipb-2026-10-05-missingness-sensitivity.json'
@@ -51,6 +53,7 @@ jobs:
         run: |
           test -s paper/utfpr/build/article.pdf
           pdfinfo paper/utfpr/build/article.pdf | grep '^Pages:'
+          python3 scripts/research/verify-utfpr-links.py --pdf
           pdftotext paper/utfpr/build/article.pdf - | grep -q '2.993'
           pdftotext paper/utfpr/build/article.pdf - | grep -q '566'
           if grep -E '(^|[^A-Za-z])(Undefined control sequence|LaTeX Error|Citation.*undefined)' paper/utfpr/build/article.log; then exit 1; fi
