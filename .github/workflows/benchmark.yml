@@ -74,7 +74,8 @@ jobs:
           path: benchmark-results/php.json
 
   browser-benchmark:
-    runs-on: ubuntu-latest
+    # Use a Playwright-supported OS and avoid fragile apt dependency downloads.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -87,7 +88,8 @@ jobs:
         run: npm ci
       - name: Install Chromium
         working-directory: browser
-        run: npx playwright install --with-deps chromium
+        # Ubuntu 24.04 runner provides Chromium's system libraries; only fetch the browser binary.
+        run: npx playwright install chromium
       - name: Validate browser scripts
         working-directory: browser
         run: npm run check
